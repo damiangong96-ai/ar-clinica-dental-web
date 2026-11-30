@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AR Clínica Dental · Tarragona</title>
+<meta name="description" content="AR Clínica Dental en Tarragona. Especialistas en implantes, periodoncia, ortodoncia invisible y estética dental. Pide cita por WhatsApp o teléfono.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Figtree y Nunito solo sustituyen a Avenir Next y DIN Next Rounded si no están instaladas/cargadas -->
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;1,500&family=Nunito:wght@300;400&display=swap" rel="stylesheet">
+<style>
+/*
+  Réplica de Dentalflow Home V1 con la marca de AR Clínica Dental.
+  Paleta: antracita (sustituye al navy), beige/arena (sustituye al lila), marrón para acentos, blancos.
+  Tipografía: Avenir Next (titulares y texto) + DIN Next Rounded Light (cifras y detalles).
+  Movimiento: revelado al hacer scroll, titulares palabra a palabra, marquesinas continuas, sliders con flechas.
+*/
+:root{
+  --ink:#2B2926;        /* antracita cálido */
+  --ink-2:#34312D;      /* fondo hero */
+  --ink-soft:#5E5852;
+  --bg:#F5F1EA;         /* blanco roto cálido */
+  --white:#FFFFFF;
+  --sand:#DCC7A9;       /* beige principal (botones) */
+  --sand-2:#EDE3D4;     /* beige claro (paneles) */
+  --sand-3:#F3ECE1;
+  --brown:#8A684B;      /* marrón acento sobre claro */
+  --brown-l:#D7BC97;    /* acento sobre oscuro */
+  --line:#E5DCCE;
+  --r-lg:20px;--r-md:14px;--r-sm:10px;
+  --ease:cubic-bezier(.23,1,.32,1);
+  --ease-io:cubic-bezier(.77,0,.175,1);
+  --f-main:"Avenir Next","Avenir","Figtree",system-ui,sans-serif;
+  --f-round:"DIN Next Rounded","DIN Next Pro Rounded","Nunito",system-ui,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--f-main);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--brown);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1166px;margin:0 auto;padding:0 24px}
+.section{padding:clamp(64px,9vw,112px) 0}
+h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(40px,5.4vw,64px);line-height:1.1}
+h2{font-size:clamp(34px,4.2vw,52px);line-height:1.1}
+h3{font-size:22px;line-height:1.25;letter-spacing:-.01em}
+h1 em,h2 em{font-style:italic;font-weight:500;color:var(--brown)}
+.dark h1 em,.dark h2 em{color:var(--brown-l)}
+p{margin:0}
+.lead{font-size:17px;color:var(--ink-soft);max-width:52ch}
+.dark{color:#F4EFE7}.dark .lead{color:#CFC6BA}
+
+/* ---------- Botones ---------- */
+.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 22px 0 6px;border-radius:12px;font-weight:500;font-size:16px;white-space:nowrap;transition:transform 160ms var(--ease),background-color 200ms ease}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--sand);color:var(--ink)}
+.btn-primary .ico{width:40px;height:40px;border-radius:9px;background:var(--ink);color:var(--sand);display:grid;place-items:center;transition:transform 300ms var(--ease)}
+.btn-ghost{padding:0 22px;border:1px solid var(--line);background:var(--white)}
+.dark .btn-ghost{background:transparent;border-color:rgba(255,255,255,.22);color:#fff}
+.btn-light{background:var(--white);color:var(--ink)}
+.btn-light .ico{width:40px;height:40px;border-radius:9px;background:var(--ink);color:var(--sand);display:grid;place-items:center}
+@media (hover:hover) and (pointer:fine){
+  .btn-primary:hover{background:#E6D5BC}
+  .btn-primary:hover .ico,.btn-light:hover .ico{transform:rotate(-8deg) scale(1.06)}
+  .btn-ghost:hover{background:var(--sand-3)}
+  .dark .btn-ghost:hover{background:rgba(255,255,255,.08)}
+}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.ico svg{width:20px;height:20px}
+
+/* ---------- Barra superior ---------- */
+.topbar{margin:12px 12px 0;background:var(--sand);border-radius:12px 12px 0 0;font-size:14px}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;flex-wrap:wrap}
+.topbar a,.topbar span{display:inline-flex;align-items:center;gap:8px}
+.topbar svg{width:16px;height:16px}
+.topbar .l{display:flex;gap:24px;flex-wrap:wrap}
+
+/* ---------- Hero ---------- */
+.hero-shell{margin:0 12px;background:var(--ink-2);border-radius:0 0 14px 14px;position:relative;overflow:hidden;color:#F4EFE7}
+.hero-shell::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(60% 80% at 85% 10%,rgba(220,199,169,.10),transparent 60%),
+  linear-gradient(115deg,transparent 0 38%,rgba(255,255,255,.025) 38% 52%,transparent 52%);pointer-events:none}
+nav.main{position:relative;z-index:5}
+nav.main .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:92px;border-bottom:1px solid rgba(255,255,255,.12)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:19px;letter-spacing:-.01em}
+.logo-mark{width:34px;height:34px;border-radius:10px;background:var(--sand);color:var(--ink);display:grid;place-items:center;font:600 14px/1 var(--f-round);letter-spacing:.02em}
+.logo small{display:block;font:300 12px/1.2 var(--f-round);color:#BDB3A6;letter-spacing:.02em}
+.navlinks{display:flex;gap:28px;font-size:16px}
+.navlinks a{position:relative;padding:6px 0;color:#E9E2D8}
+.navlinks a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform 300ms var(--ease)}
+@media (hover:hover){.navlinks a:hover::after{transform:scaleX(1);transform-origin:left}}
+.nav-cta{height:44px}
+.nav-cta .ico{width:34px;height:34px}
+.burger{display:none;width:44px;height:44px;border-radius:10px;background:rgba(255,255,255,.08);place-items:center}
+.burger span{display:block;width:18px;height:1.5px;background:#fff;margin:4px 0;transition:transform 250ms var(--ease),opacity 200ms}
+.menu-open .burger span:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
+.menu-open .burger span:nth-child(2){opacity:0}
+.menu-open .burger span:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
+.mobile-menu{display:none}
+
+.hero{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding:64px 0 72px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--white);color:var(--ink);padding:6px 14px 6px 8px;border-radius:999px;font-size:14px;font-weight:500}
+.stars{display:inline-flex;gap:2px;color:#C79A5B}
+.stars svg{width:14px;height:14px}
+.hero h1{margin:22px 0 20px;color:#fff}
+.hero .lead{color:#CFC6BA;margin-bottom:32px}
+.hero-clinic{display:flex;align-items:center;gap:16px;margin-top:56px}
+.hero-clinic img{width:100px;height:60px;object-fit:cover;border-radius:10px;border:1px solid rgba(255,255,255,.25)}
+.hero-clinic b{display:block;font-weight:500;color:#fff}
+.hero-clinic a{color:var(--brown-l)}
+.hero-media{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/4.6;background:#4a4540}
+.hero-media img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1600ms var(--ease)}
+.loaded .hero-media img{transform:scale(1)}
+.hero-badge{position:absolute;left:18px;bottom:18px;right:18px;display:flex;gap:12px;align-items:center;background:rgba(43,41,38,.55);backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px 16px;color:#fff}
+.hero-badge .n{font:300 34px/1 var(--f-round);color:var(--brown-l)}
+.hero-badge p{font-size:14px;line-height:1.4;color:#E9E2D8}
+
+/* ---------- Marquesina de reseñas ---------- */
+.marquee{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;width:max-content;animation:slide var(--dur,60s) linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.track>*{flex:none}
+@keyframes slide{to{transform:translateX(-50%)}}
+.quotes{padding:28px 0}
+.q{display:flex;gap:14px;align-items:center;width:360px;padding-right:40px}
+.avatar{flex:none;width:56px;height:56px;border-radius:12px;background:var(--sand-2);display:grid;place-items:center;font:400 20px/1 var(--f-round);color:var(--brown)}
+.q p{font-size:15px;line-height:1.35;font-weight:500}
+.q small{display:block;margin-top:4px;color:#8C847A;font-size:13px}
+
+/* ---------- Cabeceras de sección ---------- */
+.sec-head{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end;margin-bottom:48px}
+.sec-head.center{grid-template-columns:1fr;justify-items:center;text-align:center}
+.sec-head.center .lead{margin-top:16px}
+
+/* ---------- Tratamientos (marquesina de tarjetas) ---------- */
+.svc{width:min(380px,80vw);margin-right:28px}
+.svc-img{position:relative;aspect-ratio:1/1.05;border-radius:var(--r-lg);overflow:hidden;background:var(--sand-2)}
+.svc-img img{width:100%;height:100%;object-fit:cover;transition:transform 900ms var(--ease)}
+@media (hover:hover){.svc:hover .svc-img img{transform:scale(1.05)}}
+.tags{position:absolute;left:12px;bottom:12px;display:flex;gap:8px;flex-wrap:wrap}
+.tag{background:var(--white);border-radius:8px;padding:6px 12px;font-size:14px}
+.svc-meta{display:flex;gap:14px;align-items:center;margin-top:20px}
+.svc-ic{flex:none;width:54px;height:54px;border-radius:14px;background:var(--sand-2);color:var(--brown);display:grid;place-items:center}
+.svc-ic svg{width:28px;height:28px}
+.svc-meta h3{font-size:24px}
+.svc-meta p{color:#8C847A}
+
+/* ---------- Experiencia (slider + ventajas) ---------- */
+.bg-white{background:var(--white)}
+.slider{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px;margin-right:calc(-1 * max(24px,(100vw - 1166px)/2 + 24px));padding-right:24px}
+.slider::-webkit-scrollbar{display:none}
+.slide{flex:none;width:min(670px,86vw);scroll-snap-align:start;position:relative;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:670/520;background:var(--sand-2)}
+.slide img{width:100%;height:100%;object-fit:cover}
+.slide-cap{position:absolute;left:12px;bottom:12px;display:flex;gap:12px;align-items:center;background:var(--white);border-radius:12px;padding:10px 18px 10px 10px}
+.slide-cap .svc-ic{width:44px;height:44px;border-radius:10px}
+.slide-cap .svc-ic svg{width:22px;height:22px}
+.slide-cap b{display:block;font-weight:500;font-size:19px;line-height:1.2}
+.slide-cap span{color:#8C847A;font-size:15px}
+.arrows{display:flex;justify-content:space-between;margin-top:24px}
+.arrow{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--white);display:grid;place-items:center;transition:transform 160ms var(--ease),background-color 200ms,opacity 200ms}
+.arrow:active{transform:scale(.94)}
+.arrow svg{width:20px;height:20px}
+.arrow[disabled]{opacity:.4;cursor:default}
+@media (hover:hover){.arrow:not([disabled]):hover{background:var(--sand-2)}}
+.feats{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 44px;margin-top:56px}
+.feat{display:flex;gap:12px;align-items:center;font-size:20px;font-weight:500}
+.feat .svc-ic{width:40px;height:40px;border-radius:10px}
+.feat .svc-ic svg{width:20px;height:20px}
+
+/* ---------- Equipo ---------- */
+.team{display:grid;grid-template-columns:330px 1fr;gap:56px;align-items:start}
+.team-intro{position:sticky;top:40px}
+.team-intro .lead{margin:20px 0 28px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.member{background:var(--white);border-radius:var(--r-lg);padding:12px;position:relative}
+.m-photo{position:relative;border-radius:14px;overflow:hidden;background:linear-gradient(160deg,var(--sand-3),var(--sand-2));aspect-ratio:1/1.15;display:flex;flex-direction:column;align-items:center;padding-top:18px;text-align:center}
+.m-photo::before{content:"";position:absolute;width:150%;aspect-ratio:1;border-radius:50%;border:40px solid rgba(255,255,255,.35);top:38%;left:-25%}
+.m-role{position:relative;background:var(--white);border-radius:8px;padding:4px 10px;font-size:13px}
+.m-name{position:relative;font-size:21px;font-weight:500;margin-top:8px;letter-spacing:-.01em}
+.m-ini{position:relative;margin-top:auto;margin-bottom:-6px;font:300 92px/1 var(--f-round);color:rgba(138,104,75,.38)}
+.m-foot{display:flex;justify-content:space-between;align-items:center;padding:14px 4px 2px}
+.m-col{font:300 14px/1 var(--f-round);color:#8C847A}
+.plus{width:32px;height:32px;border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;transition:transform 300ms var(--ease)}
+.plus svg{width:16px;height:16px;transition:transform 300ms var(--ease)}
+.member.open .plus svg{transform:rotate(45deg)}
+.m-more{position:absolute;inset:12px 12px 58px;border-radius:14px;background:var(--ink);color:#F4EFE7;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;clip-path:inset(100% 0 0 0 round 14px);transition:clip-path 450ms var(--ease)}
+.member.open .m-more{clip-path:inset(0 0 0 0 round 14px)}
+.m-more b{font-weight:500;font-size:19px}
+.m-more p{font-size:15px;color:#CFC6BA}
+.staff{margin-top:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.staff div{background:var(--white);border-radius:var(--r-lg);padding:20px 22px}
+.staff small{color:#8C847A;font-size:14px}
+.staff p{font-size:18px;font-weight:500;margin-top:4px}
+
+/* ---------- Bloque oscuro: sonrisas ---------- */
+.showcase{margin:0 12px;border-radius:14px;background:var(--ink-2);overflow:hidden}
+.show-grid{display:grid;grid-template-columns:1fr 1fr 1.05fr}
+.show-grid>*{aspect-ratio:1/0.78}
+.show-grid img{width:100%;height:100%;object-fit:cover}
+.show-q{display:flex;flex-direction:column;justify-content:center;padding:36px;color:#F4EFE7}
+.show-q p{font-size:22px;line-height:1.3;font-weight:500}
+.show-q span{color:var(--brown-l);margin-top:8px}
+.show-txt{grid-row:span 2;aspect-ratio:auto!important;display:flex;flex-direction:column;justify-content:center;padding:48px clamp(28px,4vw,56px)}
+.show-txt .lead{margin:18px 0 28px}
+.faces{display:flex;align-items:center;gap:10px;margin-bottom:18px;color:#E9E2D8}
+.faces i{width:34px;height:34px;border-radius:50%;border:2px solid var(--ink-2);margin-left:-10px;background:var(--sand);display:grid;place-items:center;font:400 13px/1 var(--f-round);font-style:normal;color:var(--ink)}
+.faces i:first-child{margin-left:0}
+
+/* ---------- Proceso ---------- */
+.journey{display:grid;grid-template-columns:1fr 1.25fr;gap:20px;position:relative}
+.j-img{border-radius:var(--r-lg);overflow:hidden;position:relative;background:var(--sand-2);min-height:360px}
+.j-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity 600ms ease,transform 900ms var(--ease)}
+.j-img img.on{opacity:1;transform:scale(1)}
+.j-card{background:var(--white);border-radius:var(--r-lg);padding:clamp(28px,4vw,48px);display:grid}
+.j-step{grid-area:1/1;opacity:0;filter:blur(6px);transform:translateY(10px);transition:opacity 350ms ease,filter 350ms ease,transform 450ms var(--ease);pointer-events:none}
+.j-step.on{opacity:1;filter:blur(0);transform:none;pointer-events:auto}
+.j-num{font:300 64px/1 var(--f-round);color:var(--brown)}
+.j-step h3{font-size:28px;margin:22px 0 12px}
+.j-step p{color:var(--ink-soft);font-size:17px;max-width:56ch}
+.j-pts{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:26px}
+.j-pts span{display:flex;align-items:center;gap:10px;font-weight:500}
+.j-pts .svc-ic{width:36px;height:36px;border-radius:9px}
+.j-pts .svc-ic svg{width:18px;height:18px}
+.j-nav{position:absolute;inset:50% -24px auto;display:flex;justify-content:space-between;transform:translateY(-50%);pointer-events:none}
+.j-nav .arrow{pointer-events:auto;background:var(--sand);border-color:transparent}
+.j-dots{display:flex;gap:8px;justify-content:center;margin-top:22px}
+.j-dots button{width:28px;height:4px;border-radius:4px;background:var(--line);transition:background-color 300ms,width 300ms var(--ease)}
+.j-dots button.on{background:var(--brown);width:44px}
+
+/* ---------- Experiencia en cifras (marquesina de retratos) ---------- */
+.sec-head.split{grid-template-columns:1fr 1fr;align-items:center}
+.port{width:330px;margin-right:24px}
+.port .ph{aspect-ratio:1/1.03;border-radius:var(--r-lg);overflow:hidden;background:var(--sand-2)}
+.port img{width:100%;height:100%;object-fit:cover}
+.chip{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border-radius:12px;padding:8px 16px 8px 8px;margin-top:16px;font-weight:500;font-size:17px}
+.chip .svc-ic{width:34px;height:34px;border-radius:9px;background:var(--sand);color:var(--ink)}
+.chip .svc-ic svg{width:18px;height:18px}
+
+/* ---------- Tecnología ---------- */
+.tech{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.tech figure{margin:0;position:relative;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/3;background:var(--sand-2)}
+.tech img{width:100%;height:100%;object-fit:cover}
+.tech figcaption{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:12px;padding:14px 16px}
+.tech figcaption b{display:block;font-weight:500;font-size:19px}
+.tech figcaption span{color:var(--ink-soft);font-size:15px}
+
+/* ---------- Diferencia ---------- */
+.diff{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;position:relative}
+.diff-img{border-radius:var(--r-lg);overflow:hidden;aspect-ratio:1/1.02;background:var(--sand-2)}
+.diff-img img{width:100%;height:100%;object-fit:cover}
+.diff .lead{margin:20px 0 30px}
+.diff-chips{position:absolute;right:0;bottom:36px;display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end;max-width:62%}
+.diff-chips .chip{margin:0}
+
+/* ---------- Opiniones (oscuro) ---------- */
+.reviews{margin:0 12px;border-radius:14px;background:var(--ink-2);color:#F4EFE7}
+.rev{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,5vw,72px);margin-top:48px;align-items:stretch}
+.rev-cards{position:relative;min-height:380px}
+.rev-card{position:absolute;inset:0;border-radius:var(--r-lg);background:var(--sand-2);color:var(--ink);padding:32px;display:flex;flex-direction:column;justify-content:space-between;transition:transform 600ms var(--ease),opacity 400ms ease;transform-origin:left center}
+.rev-card .big{font:300 120px/1 var(--f-round);color:rgba(138,104,75,.35)}
+.rev-card .who{display:flex;gap:14px;align-items:center}
+.rev-card .avatar{background:var(--white)}
+.rev-card b{display:block;font-weight:500;font-size:19px}
+.rev-card small{color:var(--ink-soft)}
+.rev-body{display:flex;flex-direction:column}
+.rev-body svg.qm{width:34px;height:34px;color:var(--brown-l)}
+.rev-text{display:grid;margin-top:22px}
+.rev-t{grid-area:1/1;opacity:0;filter:blur(6px);transform:translateY(8px);transition:opacity 350ms ease,filter 350ms ease,transform 450ms var(--ease);pointer-events:none}
+.rev-t.on{opacity:1;filter:none;transform:none;pointer-events:auto}
+.rev-t p{font-size:clamp(19px,2vw,23px);line-height:1.45;font-weight:500}
+.rev-t .by{margin-top:22px}
+.rev-t .by b{display:block;font-weight:500}
+.rev-t .by span{color:#BDB3A6;font-size:15px}
+.rev-ctrl{display:flex;gap:12px;margin-top:auto;padding-top:28px;align-items:center}
+.reviews .arrow{background:var(--white);border:0;color:var(--ink)}
+.reviews .arrow.next{background:var(--sand)}
+.rev-count{margin-left:8px;font:300 16px/1 var(--f-round);color:#BDB3A6}
+.rev-link{margin-left:auto;color:var(--brown-l);font-size:15px;border-bottom:1px solid currentColor}
+
+/* ---------- Contacto ---------- */
+.contact{display:grid;grid-template-columns:1fr 1.15fr;gap:20px}
+.c-box{background:var(--white);border-radius:var(--r-lg);padding:clamp(28px,4vw,44px)}
+.c-row{display:flex;gap:14px;padding:18px 0;border-top:1px solid var(--line)}
+.c-row:first-of-type{border-top:0}
+.c-row .svc-ic{width:42px;height:42px;border-radius:11px}
+.c-row .svc-ic svg{width:20px;height:20px}
+.c-row small{display:block;color:#8C847A;font-size:14px}
+.c-row p{font-weight:500;font-size:17px}
+.c-row p span{white-space:nowrap}
+.map{border-radius:var(--r-lg);overflow:hidden;min-height:420px;background:var(--sand-2)}
+.map iframe{width:100%;height:100%;min-height:420px;border:0;filter:grayscale(.6) sepia(.15)}
+.fin{margin-top:20px;display:flex;gap:16px;align-items:center;background:var(--sand-2);border-radius:var(--r-lg);padding:22px 26px}
+.fin .svc-ic{background:var(--white)}
+
+/* ---------- CTA + Footer ---------- */
+footer.site{margin:0 12px 12px;background:var(--white);border-radius:14px;padding:clamp(32px,5vw,72px) 0 32px}
+.cta{position:relative;overflow:hidden;background:var(--sand);border-radius:var(--r-lg);padding:clamp(32px,5vw,56px) clamp(28px,4vw,48px);display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}
+.cta::before{content:"";position:absolute;inset:-40% -10% auto auto;width:70%;aspect-ratio:1;border-radius:50%;border:70px solid rgba(255,255,255,.18)}
+.cta h2{position:relative;color:var(--ink);max-width:16ch}
+.cta h2 em{color:var(--white)}
+.cta .btns{position:relative}
+.foot{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:32px;margin-top:56px}
+.foot h4{margin:0 0 16px;font-weight:500;font-size:17px}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;color:var(--ink-soft)}
+.foot a{transition:color 200ms}
+@media (hover:hover){.foot a:hover{color:var(--brown)}}
+.foot .logo{color:var(--ink)}
+.foot .logo small{color:#8C847A}
+.foot-note{margin-top:16px;color:var(--ink-soft);font-size:15px;max-width:34ch}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:48px;padding-top:24px;border-top:1px solid var(--line);color:#8C847A;font-size:14px}
+.legal nav{display:flex;gap:20px;flex-wrap:wrap}
+
+/* ---------- WhatsApp flotante ---------- */
+.wa{position:fixed;right:20px;bottom:20px;z-index:50;display:flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border-radius:999px;padding:8px 18px 8px 8px;box-shadow:0 10px 30px -10px rgba(43,41,38,.5);transform:translateY(120%);opacity:0;transition:transform 500ms var(--ease),opacity 300ms ease}
+.wa.show{transform:none;opacity:1}
+.wa i{width:38px;height:38px;border-radius:50%;background:#25D366;display:grid;place-items:center}
+.wa svg{width:20px;height:20px}
+.wa:active{transform:scale(.97)}
+
+/* ---------- Animaciones de entrada ---------- */
+.js [data-r]{opacity:0;transform:translateY(28px);filter:blur(6px);transition:opacity 900ms var(--ease),transform 1000ms var(--ease),filter 900ms var(--ease);transition-delay:var(--d,0ms)}
+.js [data-r].in{opacity:1;transform:none;filter:none}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .06em .1em 0;margin:0 -.06em -.1em 0}
+.w>span{display:inline-block;transform:translateY(105%);transition:transform 900ms var(--ease);transition-delay:calc(var(--i) * 55ms + var(--d,0ms))}
+.in .w>span,.w.in>span{transform:none}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1024px){
+  .navlinks,.nav-cta{display:none}
+  .burger{display:grid}
+  .mobile-menu{display:grid;gap:4px;position:absolute;left:12px;right:12px;top:88px;background:var(--ink);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px;z-index:10;transform-origin:top right;transform:scale(.96) translateY(-6px);opacity:0;pointer-events:none;transition:transform 250ms var(--ease),opacity 200ms ease}
+  .menu-open .mobile-menu{transform:none;opacity:1;pointer-events:auto}
+  .mobile-menu a{padding:14px 12px;border-radius:10px;font-size:18px}
+  .mobile-menu .btn{margin-top:8px;justify-content:center;padding:0 22px}
+  .hero{grid-template-columns:1fr;gap:40px;padding:48px 0 56px}
+  .hero-media{aspect-ratio:4/3}
+  .team{grid-template-columns:1fr}
+  .team-intro{position:static}
+  .show-grid{grid-template-columns:1fr 1fr}
+  .show-txt{grid-row:auto;grid-column:1/-1;order:-1}
+  .diff{grid-template-columns:1fr}
+  .diff-chips{position:static;max-width:none;justify-content:flex-start;margin-top:8px}
+  .foot{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .topbar .addr{display:none}
+  .sec-head,.sec-head.split{grid-template-columns:1fr}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .journey,.tech,.contact,.rev{grid-template-columns:1fr}
+  .j-nav{inset:auto 0 -64px;transform:none;justify-content:center;gap:12px}
+  .j-dots{margin-top:80px}
+  .j-img{min-height:260px}
+  .rev-cards{min-height:300px}
+  .show-grid{grid-template-columns:1fr}
+  .show-grid>.show-q{aspect-ratio:auto}
+  .staff{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .cards{grid-template-columns:1fr}
+  .m-photo{aspect-ratio:1/.8}
+  .m-ini{font-size:72px}
+  .foot{grid-template-columns:1fr}
+  .wa span{display:none}.wa{padding:8px}
+  .btns .btn{flex:1 1 100%;justify-content:center}
+  .btn-primary{justify-content:flex-start}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js [data-r]{transform:none;filter:none;transition:opacity 300ms ease}
+  .w>span{transform:none;transition:none}
+  .track{animation:none}
+  .hero-media img{transform:none;transition:none}
+  .j-step,.rev-t{transform:none;filter:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Iconos reutilizables -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-tooth" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 3.5c-2.5 0-4 2-4 4.6 0 2.2 1 3.4 1.6 5.4.7 2.4.8 7 2.7 7 1.6 0 1.6-3.6 2.2-5.4.4-1.1 1-1.6 2-1.6s1.6.5 2 1.6c.6 1.8.6 5.4 2.2 5.4 1.9 0 2-4.6 2.7-7 .6-2 1.6-3.2 1.6-5.4 0-2.6-1.5-4.6-4-4.6-1.8 0-2.6 1-4.5 1s-2.7-1-4.5-1z"/></symbol>
+    <symbol id="i-implant" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5c0-1 1-1.5 2.5-1.5h5c1.5 0 2.5.5 2.5 1.5 0 2-1.2 3.5-1.2 3.5H8.2S7 6.5 7 4.5z"/><path d="M8.5 10h7M9 13h6M9.5 16h5M10.5 19h3M10 10l1 11h2l1-11"/></symbol>
+    <symbol id="i-gum" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9c3 2 6 3 9 3s6-1 9-3"/><path d="M6 10.5v3.5c0 1.5.8 2.5 1.7 2.5s1.6-1 1.6-2.5v-2.6M9.3 11.6V15c0 1.5.8 2.5 1.7 2.5s1.7-1 1.7-2.5v-3M12.7 12v3c0 1.5.8 2.5 1.7 2.5s1.6-1 1.6-2.5v-3.6M16 11.4V14c0 1.5.8 2.5 1.6 2.5"/></symbol>
+    <symbol id="i-aligner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9c0-2.8 3.6-5 8-5s8 2.2 8 5v1.5c0 1.2-1 2-2 2H6c-1 0-2-.8-2-2V9z"/><path d="M7 12.5V9.8M10.3 12.5V9.4M13.7 12.5V9.4M17 12.5V9.8M5 16c2 1.6 4.4 2.5 7 2.5s5-.9 7-2.5"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.6 4.2 2.6 6.4 7 7-4.4.6-6.4 2.8-7 7-.6-4.2-2.6-6.4-7-7 4.4-.6 6.4-2.8 7-7z"/><path d="M19 16.5c.2 1.4.9 2.1 2.2 2.3-1.3.2-2 .9-2.2 2.2-.2-1.3-.9-2-2.2-2.2 1.3-.2 2-.9 2.2-2.3z"/></symbol>
+    <symbol id="i-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 3.5c-2.5 0-4 2-4 4.6 0 2.2 1 3.4 1.6 5.4.7 2.4.8 7 2.7 7 1.6 0 1.6-3.6 2.2-5.4.4-1.1 1-1.6 2-1.6s1.6.5 2 1.6c.6 1.8.6 5.4 2.2 5.4 1.9 0 2-4.6 2.7-7 .6-2 1.6-3.2 1.6-5.4 0-2.6-1.5-4.6-4-4.6-1.8 0-2.6 1-4.5 1s-2.7-1-4.5-1z"/><path d="M9 8v7M15 8v7"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5.5c0 4.4 3 8 7 9.5 4-1.5 7-5.1 7-9.5V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M4 12h16"/></symbol>
+    <symbol id="i-cube" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.5c0 1.2 2.5 2.8 5.5 2.8s5.5-1.6 5.5-2.8V11M21.5 9v5"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 12.5h2M3 9.5h18"/></symbol>
+    <symbol id="i-family" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="7" r="2.6"/><circle cx="16.5" cy="8.5" r="2"/><path d="M3.5 19c0-3 2-5 4.5-5s4.5 2 4.5 5M13 19c0-2.4 1.5-4 3.5-4s3.5 1.6 3.5 4"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.1A8 8 0 1 1 20 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.2 21.8l5.1-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.5 2.5 0 0 0 1.7-1.2 2 2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 34 34" fill="currentColor"><path d="M4 8h10v10c0 5-3 8.5-8 9.5l-1-2.5c3-1 4.5-3 4.5-5.5H4zM20 8h10v10c0 5-3 8.5-8 9.5l-1-2.5c3-1 4.5-3 4.5-5.5H20z"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<!-- Barra superior -->
+<div class="topbar">
+  <div class="wrap">
+    <div class="l">
+      <a href="tel:+34977421123"><svg><use href="#i-phone"/></svg>977 421 123</a>
+      <a href="mailto:hola@arclinicadental.es"><svg><use href="#i-mail"/></svg>hola@arclinicadental.es</a>
+    </div>
+    <a class="addr" href="https://maps.app.goo.gl/5BQbqqEg2QPCAaUS8" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>C/ Torres Jordi 10, local 11 · 43005 Tarragona</a>
+  </div>
+</div>
+
+<!-- Hero -->
+<header class="hero-shell dark" id="inicio">
+  <nav class="main" aria-label="Principal">
+    <div class="wrap">
+      <a href="#inicio" class="logo" aria-label="AR Clínica Dental, inicio">
+        <span class="logo-mark">AR</span>
+        <span>AR Clínica Dental<small>Tarragona</small></span>
+      </a>
+      <div class="navlinks">
+        <a href="#tratamientos">Tratamientos</a>
+        <a href="#clinica">La clínica</a>
+        <a href="#equipo">Equipo</a>
+        <a href="#opiniones">Opiniones</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+      <a class="btn btn-primary nav-cta" href="https://wa.me/34638848009" target="_blank" rel="noopener"><span class="ico"><svg><use href="#i-cal"/></svg></span>Pedir cita</a>
+      <button class="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mmenu"><div><span></span><span></span><span></span></div></button>
+    </div>
+    <div class="mobile-menu" id="mmenu">
+      <a href="#tratamientos">Tratamientos</a>
+      <a href="#clinica">La clínica</a>
+      <a href="#equipo">Equipo</a>
+      <a href="#opiniones">Opiniones</a>
+      <a href="#contacto">Contacto</a>
+      <a class="btn btn-primary" href="https://wa.me/34638848009" target="_blank" rel="noopener"><span class="ico"><svg><use href="#i-wa"/></svg></span>Pedir cita por WhatsApp</a>
+    </div>
+  </nav>
+
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <span class="pill" data-r><span class="stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>Pacientes que nos recomiendan en Google</span>
+        <h1 data-split>Cuidamos tu sonrisa <em>para que dure</em></h1>
+        <p class="lead" data-r style="--d:350ms">Somos tu clínica dental en Tarragona. La Dra. Romanic y su equipo de especialistas te acompañan en tu salud bucodental con un trato cercano, tratamientos de alta calidad y tecnología de última generación.</p>
+        <div class="btns" data-r style="--d:450ms">
+          <a class="btn btn-primary" href="https://wa.me/34638848009" target="_blank" rel="noopener"><span class="ico"><svg><use href="#i-cal"/></svg></span>Pedir cita</a>
+          <a class="btn btn-ghost" href="#tratamientos">Ver tratamientos</a>
+        </div>
+        <div class="hero-clinic" data-r style="--d:550ms">
+          <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=300&q=70" alt="Gabinete dental de la clínica">
+          <div><b>Nuestra clínica</b><a href="#clinica">Conoce las instalaciones</a></div>
+        </div>
+      </div>
+      <div class="hero-media" data-r style="--d:150ms">
+        <img src="https://images.unsplash.com/photo-1777331903190-341a3dd0441b?auto=format&fit=crop&w=1200&q=80" alt="Dentista conversando con una paciente en el gabinete" fetchpriority="high">
+        <div class="hero-badge">
+          <span class="n">3D</span>
+          <p>Diagnóstico con radiología CBCT y escáner intraoral, sin moldes incómodos.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Marquesina de reseñas -->
+<section class="quotes" aria-label="Opiniones breves de pacientes">
+  <div class="marquee" style="--dur:70s">
+    <div class="track" data-loop>
+      <div class="q"><span class="avatar">E</span><div><p>“El trato es cercano, muy cariñoso, familiar.”</p><small>Eva B.</small></div></div>
+      <div class="q"><span class="avatar">A</span><div><p>“Me han hecho desaparecer el miedo al dentista.”</p><small>Alex JC</small></div></div>
+      <div class="q"><span class="avatar">M</span><div><p>“Profesionalidad y trato humano.”</p><small>Miguel Martínez Gil</small></div></div>
+      <div class="q"><span class="avatar">B</span><div><p>“Cuenta con la última tecnología en odontología.”</p><small>Blanca M.</small></div></div>
+      <div class="q"><span class="avatar">N</span><div><p>“Me sentí acompañada y en buenas manos.”</p><small>Nerea Torrente</small></div></div>
+      <div class="q"><span class="avatar">M</span><div><p>“Muy amables y puntuales. Lo recomiendo 100%.”</p><small>Manuel Jiménez</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Tratamientos -->
+<section class="section" id="tratamientos" style="padding-top:clamp(40px,6vw,72px)">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-split>Nuestros tratamientos <em>especializados</em></h2>
+      <div class="btns" data-r>
+        <a class="btn btn-primary" href="https://wa.me/34638848009" target="_blank" rel="noopener"><span class="ico"><svg><use href="#i-cal"/></svg></span>Pedir cita</a>
+        <a class="btn btn-ghost" href="#contacto">Pedir información</a>
+      </div>
+    </div>
+  </div>
+  <div class="marquee" data-r style="--dur:80s">
+    <div class="track" data-loop>
+      <article class="svc">
+        <div class="svc-img"><img loading="lazy" src="https://images.unsplash.com/photo-1771442873035-474765b40ac6?auto=format&fit=crop&w=800&q=75" alt="Implante dental sostenido con guante"><div class="tags"><span class="tag">Especialidad</span><span class="tag">Cirugía</span></div></div>
+        <div class="svc-meta"><span class="svc-ic"><svg><use href="#i-implant"/></svg></span><div><h3>Implantes dentales</h3><p>Recupera piezas con seguridad y estética.</p></div></div>
+      </article>
+      <article class="svc">
+        <div class="svc-img"><img loading="lazy" src="https://images.unsplash.com/photo-1677026010083-78ec7f1b84ed?auto=format&fit=crop&w=800&q=75" alt="Sonrisa con encías sanas"><div class="tags"><span class="tag">Especialidad</span><span class="tag">Encías</span></div></div>
+        <div class="svc-meta"><span class="svc-ic"><svg><use href="#i-gum"/></svg></span><div><h3>Periodoncia</h3><p>Encías sanas y estética periodontal.</p></div></div>
+      </article>
+      <article class="svc">
+        <div class="svc-img"><img loading="lazy" src="https://images.unsplash.com/photo-1777793636393-a0fec488f3fb?auto=format&fit=crop&w=800&q=75" alt="Paciente colocándose un alineador transparente"><div class="tags"><span class="tag">Especialidad</span><span class="tag">Ortodoncia</span></div></div>
+        <div class="svc-meta"><span class="svc-ic"><svg><use href="#i-aligner"/></svg></span><div><h3>Ortodoncia invisible</h3><p>Alinea tus dientes sin que se note.</p></div></div>
+      </article>
+      <article class="svc">
+        <div class="svc-img"><img loading="lazy" src="https://images.unsplash.com/photo-1785860817740-c95735ba03b1?auto=format&fit=crop&w=800&q=75" alt="Paciente mirando su sonrisa en un espejo"><div class="tags"><span class="tag">Especialidad</span><span class="tag">Estética</span></div></div>
+        <div class="svc-meta"><span class="svc-ic"><svg><use href="#i-spark"/></svg></span><div><h3>Estética dental</h3><p>Una sonrisa natural y armónica.</p></div></div>
+      </article>
+      <article class="svc">
+        <div class="svc-img"><img loading="lazy" src="https://images.unsplash.com/photo-1593022356769-11f762e25ed9?auto=format&fit=crop&w=800&q=75" alt="Modelo de rehabilitación dental con implante"><div class="tags"><span class="tag">Prótesis</span><span class="tag">Función</span></div></div>
+        <div class="svc-meta"><span class="svc-ic"><svg><use href="#i-tooth"/></svg></span><div><h3>Rehabilitación oral</h3><p>Devolvemos función y confort al morder.</p></div></div>
+      </article>
+      <article class="svc">
+        <div class="svc-img"><img loading="lazy" src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=800&q=75" alt="Revisión dental con espejo"><div class="tags"><span class="tag">Conservadora</span><span class="tag">Endodoncia</span></div></div>
+        <div class="svc-meta"><span class="svc-ic"><svg><use href="#i-root"/></svg></span><div><h3>Endodoncia</h3><p>Salvamos el diente natural siempre que se pueda.</p></div></div>
+      </article>
+      <article class="svc">
+        <div class="svc-img"><img loading="lazy" src="https://images.unsplash.com/photo-1489278353717-f64c6ee8a4d2?auto=format&fit=crop&w=800&q=75" alt="Mujer sonriendo"><div class="tags"><span class="tag">Toda la familia</span><span class="tag">Prevención</span></div></div>
+        <div class="svc-meta"><span class="svc-ic"><svg><use href="#i-shield"/></svg></span><div><h3>Higiene y prevención</h3><p>Revisiones para alargar la vida de tu sonrisa.</p></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- La clínica -->
+<section class="section bg-white" id="clinica" style="overflow:hidden">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-split>La experiencia <em>AR Clínica Dental</em></h2>
+      <div class="btns" data-r>
+        <a class="btn btn-primary" href="https://wa.me/34638848009" target="_blank" rel="noopener"><span class="ico"><svg><use href="#i-cal"/></svg></span>Pedir cita</a>
+        <a class="btn btn-ghost" href="#tratamientos">Ver tratamientos</a>
+      </div>
+    </div>
+    <div data-r>
+      <div class="slider" id="expSlider" tabindex="0" aria-label="Instalaciones de la clínica">
+        <figure class="slide" style="margin:0"><img loading="lazy" src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1300&q=75" alt="Gabinete dental luminoso"><figcaption class="slide-cap"><span class="svc-ic"><svg><use href="#i-cube"/></svg></span><div><b>Tecnología de última generación</b><span>Equipos actuales para cada tratamiento.</span></div></figcaption></figure>
+        <figure class="slide" style="margin:0"><img loading="lazy" src="https://images.unsplash.com/photo-1762625570087-6d98fca29531?auto=format&fit=crop&w=1300&q=75" alt="Sala de espera tranquila"><figcaption class="slide-cap"><span class="svc-ic"><svg><use href="#i-heart"/></svg></span><div><b>Como en casa</b><span>Materiales nobles y espacios cálidos.</span></div></figcaption></figure>
+        <figure class="slide" style="margin:0"><img loading="lazy" src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1300&q=75" alt="Dentista explicando el diagnóstico a una paciente"><figcaption class="slide-cap"><span class="svc-ic"><svg><use href="#i-chat"/></svg></span><div><b>Trato cercano</b><span>Te explicamos cada paso con calma.</span></div></figcaption></figure>
+        <figure class="slide" style="margin:0"><img loading="lazy" src="https://images.unsplash.com/photo-1728342057953-94bfad8f0e7e?auto=format&fit=crop&w=1300&q=75" alt="Sillón dental en un gabinete blanco"><figcaption class="slide-cap"><span class="svc-ic"><svg><use href="#i-family"/></svg></span><div><b>Para toda la familia</b><span>Atención integral a cualquier edad.</span></div></figcaption></figure>
+      </div>
+      <div class="arrows">
+        <button class="arrow" data-prev="expSlider" aria-label="Anterior"><svg><use href="#i-left"/></svg></button>
+        <button class="arrow" data-next="expSlider" aria-label="Siguiente"><svg><use href="#i-right"/></svg></button>
+      </div>
+    </div>
+    <div class="feats">
+      <span class="feat" data-r style="--d:0ms"><span class="svc-ic"><svg><use href="#i-cap"/></svg></span>Especialistas con máster</span>
+      <span class="feat" data-r style="--d:60ms"><span class="svc-ic"><svg><use href="#i-implant"/></svg></span>Cirugía de implantes</span>
+      <span class="feat" data-r style="--d:120ms"><span class="svc-ic"><svg><use href="#i-aligner"/></svg></span>Ortodoncia invisible</span>
+      <span class="feat" data-r style="--d:180ms"><span class="svc-ic"><svg><use href="#i-cube"/></svg></span>Radiología 3D (CBCT)</span>
+      <span class="feat" data-r style="--d:240ms"><span class="svc-ic"><svg><use href="#i-scan"/></svg></span>Escáner intraoral</span>
+      <span class="feat" data-r style="--d:300ms"><span class="svc-ic"><svg><use href="#i-shield"/></svg></span>Enfoque preventivo</span>
+      <span class="feat" data-r style="--d:360ms"><span class="svc-ic"><svg><use href="#i-wallet"/></svg></span>Financiación a medida</span>
+      <span class="feat" data-r style="--d:420ms"><span class="svc-ic"><svg><use href="#i-heart"/></svg></span>Trato personalizado</span>
+    </div>
+  </div>
+</section>
+
+<!-- Equipo -->
+<section class="section" id="equipo">
+  <div class="wrap team">
+    <div class="team-intro">
+      <h2 data-split>Conoce a nuestro <em>equipo</em></h2>
+      <p class="lead" data-r>Todo nuestro equipo médico cuenta con altas especialidades y másteres. Liderado por la Dra. Romanic, trabajamos para mejorar la salud y la estética de tu sonrisa.</p>
+      <a class="btn btn-primary" data-r href="https://wa.me/34638848009" target="_blank" rel="noopener"><span class="ico"><svg><use href="#i-cal"/></svg></span>Pedir cita</a>
+    </div>
+    <div>
+      <div class="cards" id="team"></div>
+      <div class="staff">
+        <div data-r><small>Higienistas dentales</small><p>Silvia Agulló · Iluna Jiménez</p></div>
+        <div data-r style="--d:80ms"><small>Personal auxiliar</small><p>Beatriz Zayas</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Bloque oscuro: sonrisas -->
+<section class="showcase dark" aria-label="Sonrisas de nuestros pacientes">
+  <div class="show-grid">
+    <div><img loading="lazy" src="https://images.unsplash.com/photo-1663550910669-e338f90daf02?auto=format&fit=crop&w=800&q=75" alt="Mujer sonriendo"></div>
+    <div class="show-q" data-r><p>“Me sentí acompañada y en buenas manos.”</p><span>Nerea, injerto de encía</span></div>
+    <div class="show-txt">
+      <div class="faces" data-r><i>P</i><i>L</i><i>E</i><i>J</i><span>Sonrisas que cuidamos cada día</span></div>
+      <h2 data-split>Sonrisas que se cuidan <em>durante años</em></h2>
+      <p class="lead" data-r>Nuestro objetivo es la prevención: preservar y alargar la vida de tus dientes con un seguimiento cercano y personalizado.</p>
+      <div class="btns" data-r>
+        <a class="btn btn-primary" href="https://wa.me/34638848009" target="_blank" rel="noopener"><span class="ico"><svg><use href="#i-cal"/></svg></span>Pedir cita</a>
+        <a class="btn btn-ghost" href="#opiniones">Ver opiniones</a>
+      </div>
+    </div>
+    <div class="show-q" data-r><p>“Puedo decir que el resultado es excelente.”</p><span>Paco C., implantes</span></div>
+    <div><img loading="lazy" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=800&q=75" alt="Mujer sonriendo con fondo claro"></div>
+  </div>
+</section>
+
+<!-- Proceso -->
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head center">
+      <h2 data-split>Así es tu <em>primera visita</em></h2>
+      <p class="lead" data-r>Un proceso claro, sin prisas y sin sorpresas, para que sepas en todo momento qué necesitas.</p>
+    </div>
+    <div class="journey" data-r>
+      <div class="j-img">
+        <img class="on" loading="lazy" src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1000&q=75" alt="Dentista hablando con una paciente">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1674775372064-8c75d3f8c757?auto=format&fit=crop&w=1000&q=75" alt="Exploración con escáner intraoral">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1000&q=75" alt="Dentista revisando radiografías">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1777331903190-341a3dd0441b?auto=format&fit=crop&w=1000&q=75" alt="Paciente sonriendo en consulta">
+      </div>
+      <div class="j-card" aria-live="polite">
+        <div class="j-step on"><span class="j-num">1</span><h3>Te escuchamos</h3><p>Hablamos contigo sobre lo que te preocupa y lo que esperas. Revisamos tu historial y resolvemos tus dudas antes de empezar.</p><div class="j-pts"><span><span class="svc-ic"><svg><use href="#i-chat"/></svg></span>Primera consulta</span><span><span class="svc-ic"><svg><use href="#i-heart"/></svg></span>Sin prisas</span></div></div>
+        <div class="j-step"><span class="j-num">2</span><h3>Diagnóstico preciso</h3><p>Con radiología 3D CBCT y escáner intraoral obtenemos una imagen completa de tu boca, sin moldes incómodos.</p><div class="j-pts"><span><span class="svc-ic"><svg><use href="#i-cube"/></svg></span>CBCT 3D</span><span><span class="svc-ic"><svg><use href="#i-scan"/></svg></span>Escáner intraoral</span></div></div>
+        <div class="j-step"><span class="j-num">3</span><h3>Plan a tu medida</h3><p>Te proponemos solo lo que necesitas, con un presupuesto claro y opciones de financiación si las necesitas.</p><div class="j-pts"><span><span class="svc-ic"><svg><use href="#i-check"/></svg></span>Presupuesto claro</span><span><span class="svc-ic"><svg><use href="#i-wallet"/></svg></span>Financiación</span></div></div>
+        <div class="j-step"><span class="j-num">4</span><h3>Tratamiento y seguimiento</h3><p>El especialista de cada área realiza tu tratamiento y te acompañamos después con revisiones para cuidar el resultado.</p><div class="j-pts"><span><span class="svc-ic"><svg><use href="#i-cap"/></svg></span>Especialista por área</span><span><span class="svc-ic"><svg><use href="#i-shield"/></svg></span>Prevención</span></div></div>
+      </div>
+      <div class="j-nav">
+        <button class="arrow" id="jPrev" aria-label="Paso anterior"><svg><use href="#i-left"/></svg></button>
+        <button class="arrow" id="jNext" aria-label="Paso siguiente"><svg><use href="#i-right"/></svg></button>
+      </div>
+    </div>
+    <div class="j-dots" id="jDots" role="tablist" aria-label="Pasos"></div>
+  </div>
+</section>
+
+<!-- Experiencia (marquesina de retratos) -->
+<section class="section bg-white" style="overflow:hidden">
+  <div class="wrap">
+    <div class="sec-head split">
+      <h2 data-split>Lo que nos <em>define</em></h2>
+      <p class="lead" data-r>Un equipo de especialistas que combina formación de alto nivel, tecnología actual y un trato que hace que ir al dentista sea agradable.</p>
+    </div>
+  </div>
+  <div class="marquee" data-r style="--dur:55s">
+    <div class="track" data-loop>
+      <div class="port"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=700&q=75" alt=""></div><span class="chip"><span class="svc-ic"><svg><use href="#i-check"/></svg></span>Equipo con másteres</span></div>
+      <div class="port"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1646293890121-b16539364dcc?auto=format&fit=crop&w=700&q=75" alt=""></div><span class="chip"><span class="svc-ic"><svg><use href="#i-check"/></svg></span>Tecnología 3D</span></div>
+      <div class="port"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1663550910669-e338f90daf02?auto=format&fit=crop&w=700&q=75" alt=""></div><span class="chip"><span class="svc-ic"><svg><use href="#i-check"/></svg></span>Trato cercano</span></div>
+      <div class="port"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1592621385645-e41659e8aabe?auto=format&fit=crop&w=700&q=75" alt=""></div><span class="chip"><span class="svc-ic"><svg><use href="#i-check"/></svg></span>Solo lo que necesitas</span></div>
+      <div class="port"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1546961342-ea5f71b193f3?auto=format&fit=crop&w=700&q=75" alt=""></div><span class="chip"><span class="svc-ic"><svg><use href="#i-check"/></svg></span>Financiación a medida</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Tecnología -->
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head center">
+      <h2 data-split>Tecnología al servicio <em>de tu sonrisa</em></h2>
+      <p class="lead" data-r>Diagnósticos más precisos y tratamientos más cómodos gracias a nuestro equipamiento.</p>
+    </div>
+    <div class="tech">
+      <figure data-r><img loading="lazy" src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1100&q=75" alt="Especialista analizando radiografías"><figcaption><b>Radiología 3D (CBCT)</b><span>Vemos hueso, raíces y estructuras en tres dimensiones para planificar con precisión.</span></figcaption></figure>
+      <figure data-r style="--d:100ms"><img loading="lazy" src="https://images.unsplash.com/photo-1674775372064-8c75d3f8c757?auto=format&fit=crop&w=1100&q=75" alt="Paciente durante una exploración intraoral"><figcaption><b>Escáner intraoral</b><span>Registro digital de tu boca en minutos, sin pastas ni moldes.</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- Diferencia -->
+<section class="section bg-white">
+  <div class="wrap diff">
+    <div class="diff-img" data-r><img loading="lazy" src="https://images.unsplash.com/photo-1606811842243-af7e16970c1f?auto=format&fit=crop&w=1100&q=75" alt="Dentista atendiendo a una paciente"></div>
+    <div>
+      <h2 data-split>Lo que nos hace <em>diferentes</em></h2>
+      <p class="lead" data-r>Somos especialistas en cirugía de implantes, estética periodontal, ortodoncia invisible y estética dental. Te proponemos solo lo que necesitas y te acompañamos antes, durante y después de cada tratamiento.</p>
+      <a class="btn btn-primary" data-r href="https://wa.me/34638848009" target="_blank" rel="noopener"><span class="ico"><svg><use href="#i-cal"/></svg></span>Pedir cita</a>
+    </div>
+    <div class="diff-chips">
+      <span class="chip" data-r style="--d:0ms"><span class="svc-ic"><svg><use href="#i-cap"/></svg></span>Especialistas</span>
+      <span class="chip" data-r style="--d:80ms"><span class="svc-ic"><svg><use href="#i-heart"/></svg></span>Trato cercano</span>
+      <span class="chip" data-r style="--d:160ms"><span class="svc-ic"><svg><use href="#i-wallet"/></svg></span>Financiación</span>
+    </div>
+  </div>
+</section>
+
+<!-- Opiniones -->
+<section class="section reviews dark" id="opiniones">
+  <div class="wrap">
+    <h2 data-split>Lo que dicen <em>nuestros pacientes</em></h2>
+    <div class="rev">
+      <div class="rev-cards" id="revCards" data-r></div>
+      <div class="rev-body" data-r style="--d:120ms">
+        <svg class="qm" aria-hidden="true"><use href="#i-quote"/></svg>
+        <div class="rev-text" id="revText" aria-live="polite"></div>
+        <div class="rev-ctrl">
+          <button class="arrow" id="rPrev" aria-label="Opinión anterior"><svg><use href="#i-left"/></svg></button>
+          <button class="arrow next" id="rNext" aria-label="Opinión siguiente"><svg><use href="#i-right"/></svg></button>
+          <span class="rev-count" id="rCount"></span>
+          <a class="rev-link" href="https://maps.app.goo.gl/5BQbqqEg2QPCAaUS8" target="_blank" rel="noopener">Ver todas en Google</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contacto -->
+<section class="section" id="contacto">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-split>Ven a <em>conocernos</em></h2>
+      <div class="btns" data-r>
+        <a class="btn btn-primary" href="https://wa.me/34638848009" target="_blank" rel="noopener"><span class="ico"><svg><use href="#i-wa"/></svg></span>WhatsApp</a>
+        <a class="btn btn-ghost" href="tel:+34977421123">Llamar</a>
+      </div>
+    </div>
+    <div class="contact">
+      <div data-r>
+        <div class="c-box">
+          <div class="c-row"><span class="svc-ic"><svg><use href="#i-pin"/></svg></span><div><small>Dirección</small><p>C/ Torres Jordi 10, local 11<br>43005 Tarragona</p></div></div>
+          <div class="c-row"><span class="svc-ic"><svg><use href="#i-clock"/></svg></span><div><small>Horario</small><p>Lunes a jueves: <span>9:30–13:00</span> y <span>15:00–20:00</span><br>Viernes: <span>9:30–13:00</span></p></div></div>
+          <div class="c-row"><span class="svc-ic"><svg><use href="#i-phone"/></svg></span><div><small>Teléfono fijo</small><p><a href="tel:+34977421123">977 421 123</a></p></div></div>
+          <div class="c-row"><span class="svc-ic"><svg><use href="#i-wa"/></svg></span><div><small>WhatsApp y móvil</small><p><a href="https://wa.me/34638848009" target="_blank" rel="noopener">638 848 009</a></p></div></div>
+          <div class="c-row"><span class="svc-ic"><svg><use href="#i-mail"/></svg></span><div><small>Email</small><p><a href="mailto:hola@arclinicadental.es">hola@arclinicadental.es</a></p></div></div>
+        </div>
+        <div class="fin"><span class="svc-ic"><svg><use href="#i-wallet"/></svg></span><p>No trabajamos con mutuas, pero sí ofrecemos <b style="font-weight:600">financiación competitiva</b> para tus tratamientos.</p></div>
+      </div>
+      <div class="map" data-r style="--d:100ms">
+        <iframe title="Mapa de AR Clínica Dental" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=AR%20Cl%C3%ADnica%20Dental%2C%20Carrer%20Torres%20Jordi%2010%2C%2043005%20Tarragona&z=16&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA + Footer -->
+<footer class="site">
+  <div class="wrap">
+    <div class="cta" data-r>
+      <h2>Pide tu cita <em>con nosotros</em></h2>
+      <div class="btns">
+        <a class="btn btn-light" href="https://wa.me/34638848009" target="_blank" rel="noopener"><span class="ico"><svg><use href="#i-wa"/></svg></span>Pedir cita por WhatsApp</a>
+      </div>
+    </div>
+    <div class="foot">
+      <div>
+        <a href="#inicio" class="logo"><span class="logo-mark">AR</span><span>AR Clínica Dental<small>Tarragona</small></span></a>
+        <p class="foot-note">Especialistas en implantes, periodoncia, ortodoncia invisible y estética dental.</p>
+      </div>
+      <div><h4>Clínica</h4><ul><li><a href="#tratamientos">Tratamientos</a></li><li><a href="#clinica">Instalaciones</a></li><li><a href="#equipo">Equipo</a></li><li><a href="#opiniones">Opiniones</a></li></ul></div>
+      <div><h4>Contacto</h4><ul><li><a href="tel:+34977421123">977 421 123</a></li><li><a href="https://wa.me/34638848009" target="_blank" rel="noopener">638 848 009</a></li><li><a href="mailto:hola@arclinicadental.es">hola@arclinicadental.es</a></li><li><a href="https://www.instagram.com/ar.odontolegs/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+      <div><h4>Horario</h4><ul><li>Lun–jue: 9:30–13:00</li><li>y 15:00–20:00</li><li>Viernes: 9:30–13:00</li></ul></div>
+    </div>
+    <div class="legal">
+      <span>© <span id="yr">2026</span> AR Clínica Dental · Registre sanitari E43758620</span>
+      <nav aria-label="Legal"><a href="#">Aviso legal</a><a href="#">Política de privacidad</a><a href="#">Cookies</a></nav>
+    </div>
+  </div>
+</footer>
+
+<a class="wa" id="wa" href="https://wa.me/34638848009" target="_blank" rel="noopener" aria-label="Pedir cita por WhatsApp"><i><svg><use href="#i-wa"/></svg></i><span>Pedir cita</span></a>
+
+<script>
+{
+  document.documentElement.classList.add('js');
+  const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
+  const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Equipo */
+  const team=[
+    {r:'Responsable asistencial',n:'Dra. Sunchana Romanic',c:'7306',m:'Máster en Periodoncia e Implantología Oral y Máster en Estética y Rehabilitación Oral.'},
+    {r:'Ortodoncia',n:'Dra. Mireia Alustiza',c:'5911',m:'Máster en Ortodoncia y Ortopedia Dentofacial.'},
+    {r:'Endodoncia',n:'Dr. Alberto Orejudo',c:'7592',m:'Máster en Endodoncia y Traumatología Dental.'},
+    {r:'Estética y rehabilitación',n:'Dra. Gisela Pi',c:'7791',m:'Máster en Estética y Rehabilitación Oral.'},
+    {r:'Ortodoncia',n:'Dr. Victor Samper',c:'7093',m:'Máster en Ortodoncia y Ortopedia Dentofacial.'},
+    {r:'Estética y rehabilitación',n:'Dra. Ariadna Vidiella',c:'9282',m:'Máster en Estética y Rehabilitación Oral.'}
+  ];
+  const ini=n=>n.replace(/^Dr[a]?\.\s*/,'').split(' ').map(w=>w[0]).slice(0,2).join('');
+  $('#team').innerHTML=team.map((t,i)=>`
+    <article class="member" data-r style="--d:${(i%3)*80}ms">
+      <!-- Sustituir .m-ini por <img> con la foto real del profesional -->
+      <div class="m-photo"><span class="m-role">${esc(t.r)}</span><span class="m-name">${esc(t.n)}</span><span class="m-ini" aria-hidden="true">${esc(ini(t.n))}</span></div>
+      <div class="m-more" aria-hidden="true"><b>${esc(t.n)}</b><p>${esc(t.m)}</p><p>Núm. de colegiado ${esc(t.c)}</p></div>
+      <div class="m-foot"><span class="m-col">Col. ${esc(t.c)}</span><button class="plus" aria-expanded="false" aria-label="Ver formación de ${esc(t.n)}"><svg><use href="#i-plus"/></svg></button></div>
+    </article>`).join('');
+  $$('.member .plus').forEach(b=>b.addEventListener('click',()=>{
+    const m=b.closest('.member'),o=!m.classList.contains('open');
+    m.classList.toggle('open',o);b.setAttribute('aria-expanded',o);$('.m-more',m).setAttribute('aria-hidden',!o);
+  }));
+
+  /* Opiniones reales de Google */
+  const revs=[
+    {n:'Laura Gutiérrez',t:'Fui porque necesitaba implantes, y mi experiencia con este equipo de profesionales ha sido espectacular. Durante el proceso me sentí cuidada, con cariño y paciencia. Habéis conseguido que ir al dentista deje de provocarme terror.'},
+    {n:'Paco C.',t:'Acordamos llevar a cabo el proceso de cirugía, implantes y estética con la Dra. Romanic al frente de su gran equipo. Hoy puedo decir que el resultado de su trabajo es excelente.'},
+    {n:'Eva B.',t:'Recomendable sin ninguna duda. El trato es cercano, muy cariñoso, familiar. El equipo es profesional y humano en la máxima medida, y la clínica es sofisticada y acogedora.'},
+    {n:'Johanna Marte',t:'Estaba preocupada porque mi hijo tenía que hacerse un procedimiento. AR cumplió por mucho con nuestras expectativas: mi hijo está contento y nosotros también. Si tienes peques, te aseguro que la amarán.'},
+    {n:'Nerea Torrente Cobacho',t:'Me realicé un injerto de encía, algo que me daba bastante miedo, pero en todo momento me sentí acompañada y en buenas manos. ¡El resultado quedó perfecto!'},
+    {n:'Alex JC',t:'Muy buenos profesionales, dedicados a su profesión y 100% transparentes. En todas las intervenciones he sentido que la prioridad era mi salud dental. Me han hecho desaparecer el miedo al dentista.'},
+    {n:'Manuel Jiménez',t:'Siempre han sido muy amables y puntuales, incluso están pendientes de recordarte tus citas. Tengo hecha una alineación con ortodoncia invisible y una pequeña reconstrucción, y estoy encantado.'},
+    {n:'Gregor San Jose',t:'Sin ninguna duda lo mejor de Tarragona. Hace más de dos años que inicié el tratamiento de ortodoncia invisible más implantes y mejor resultado imposible.'}
+  ];
+  let ri=0;
+  $('#revText').innerHTML=revs.map((r,i)=>`<div class="rev-t${i?'':' on'}"><p>“${esc(r.t)}”</p><div class="by"><b>${esc(r.n)}</b><span>Reseña de Google · 5 estrellas</span></div></div>`).join('');
+  $('#revCards').innerHTML=revs.map(r=>`<div class="rev-card"><span class="big">“</span><div class="who"><span class="avatar">${esc(r.n[0])}</span><div><b>${esc(r.n)}</b><small>Paciente de AR Clínica Dental</small></div></div></div>`).join('');
+  const cards=$$('#revCards .rev-card'), texts=$$('#revText .rev-t');
+  const layoutCards=()=>cards.forEach((c,i)=>{
+    const k=(i-ri+revs.length)%revs.length;
+    c.style.zIndex=revs.length-k;
+    c.style.opacity=k<3?1:0;
+    c.style.transform=k===0?'none':`translateX(${k*7}%) scale(${1-k*.07})`;
+    c.style.filter=k? `brightness(${1-k*.12})`:'none';
+    c.setAttribute('aria-hidden',k!==0);
+  });
+  const goRev=d=>{ri=(ri+d+revs.length)%revs.length;texts.forEach((t,i)=>t.classList.toggle('on',i===ri));layoutCards();$('#rCount').textContent=`${ri+1} / ${revs.length}`;};
+  $('#rPrev').addEventListener('click',()=>goRev(-1));$('#rNext').addEventListener('click',()=>goRev(1));
+  goRev(0);
+
+  /* Proceso por pasos */
+  const steps=$$('.j-step'),jimgs=$$('.j-img img');let ji=0;
+  $('#jDots').innerHTML=steps.map((_,i)=>`<button role="tab" aria-label="Paso ${i+1}"></button>`).join('');
+  const dots=$$('#jDots button');
+  const goStep=i=>{ji=(i+steps.length)%steps.length;steps.forEach((s,k)=>s.classList.toggle('on',k===ji));jimgs.forEach((s,k)=>s.classList.toggle('on',k===ji));dots.forEach((d,k)=>{d.classList.toggle('on',k===ji);d.setAttribute('aria-selected',k===ji)});};
+  dots.forEach((d,i)=>d.addEventListener('click',()=>goStep(i)));
+  $('#jPrev').addEventListener('click',()=>goStep(ji-1));$('#jNext').addEventListener('click',()=>goStep(ji+1));
+  goStep(0);
+
+  /* Slider de la clínica */
+  $$('[data-prev],[data-next]').forEach(b=>{
+    const s=document.getElementById(b.dataset.prev||b.dataset.next),dir=b.dataset.prev?-1:1;
+    b.addEventListener('click',()=>{const w=s.firstElementChild.getBoundingClientRect().width+28;s.scrollBy({left:dir*w,behavior:reduce?'auto':'smooth'})});
+  });
+  const exp=$('#expSlider'),[ep,en]=[$('[data-prev="expSlider"]'),$('[data-next="expSlider"]')];
+  const upd=()=>{ep.disabled=exp.scrollLeft<8;en.disabled=exp.scrollLeft+exp.clientWidth>=exp.scrollWidth-8;};
+  exp.addEventListener('scroll',upd,{passive:true});upd();
+  exp.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();en.click()}if(e.key==='ArrowLeft'){e.preventDefault();ep.click()}});
+
+  /* Marquesinas: duplicar contenido para bucle continuo */
+  $$('[data-loop]').forEach(t=>{const kids=[...t.children];kids.forEach(k=>{const c=k.cloneNode(true);c.setAttribute('aria-hidden','true');$$('img',c).forEach(i=>i.alt='');t.appendChild(c)})});
+
+  /* Titulares palabra a palabra */
+  $$('[data-split]').forEach(h=>{
+    let i=0;
+    const wrapWords=node=>{
+      [...node.childNodes].forEach(n=>{
+        if(n.nodeType===3){
+          const frag=document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(p=>{
+            if(!p)return;
+            if(/^\s+$/.test(p)){frag.appendChild(document.createTextNode(' '));return;}
+            const w=document.createElement('span');w.className='w';
+            const s=document.createElement('span');s.textContent=p;s.style.setProperty('--i',i++);
+            w.appendChild(s);frag.appendChild(w);
+          });
+          n.replaceWith(frag);
+        }else if(n.nodeType===1){wrapWords(n)}
+      });
+    };
+    h.setAttribute('aria-label',h.textContent);wrapWords(h);h.setAttribute('data-r-words','');
+  });
+
+  /* Revelado al hacer scroll */
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px',threshold:.12});
+  $$('[data-r],[data-r-words]').forEach(el=>io.observe(el));
+
+  /* Menú móvil */
+  const nav=$('nav.main'),burger=$('.burger');
+  burger.addEventListener('click',()=>{const o=!nav.classList.contains('menu-open');nav.classList.toggle('menu-open',o);burger.setAttribute('aria-expanded',o)});
+  $$('.mobile-menu a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('menu-open');burger.setAttribute('aria-expanded','false')}));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){nav.classList.remove('menu-open');burger.setAttribute('aria-expanded','false')}});
+
+  /* Botón de WhatsApp flotante tras el hero */
+  const wa=$('#wa'),hero=$('.hero-shell');
+  new IntersectionObserver(([e])=>wa.classList.toggle('show',!e.isIntersecting),{threshold:0}).observe(hero);
+
+  $('#yr').textContent=new Date().getFullYear();
+  requestAnimationFrame(()=>document.body.classList.add('loaded'));
+}
+</script>
+</body>
+</html>

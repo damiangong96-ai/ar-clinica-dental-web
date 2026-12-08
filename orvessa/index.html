@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AR Clínica Dental · Tarragona</title>
+<meta name="description" content="AR Clínica Dental en Tarragona. Especialistas en implantes, periodoncia, ortodoncia invisible y estética dental. Pide cita por WhatsApp o teléfono.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Figtree y Nunito solo sustituyen a Avenir Next y DIN Next Rounded si no están cargadas -->
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Nunito:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/*
+  Réplica de la plantilla ORVESSA (Framer) con el contenido y la marca de AR Clínica Dental.
+  Paleta del cliente: antracita/negro, beige (ocupa el papel del verde lima), blancos y marrones.
+  Tipografía del cliente: Avenir Next (titulares y texto) + DIN Next Rounded Light (cifras y números).
+  Movimiento: entrada del hero al cargar, marquesina de tratamientos, tarjetas que entran escalonadas
+  con desenfoque, botones con asterisco que gira, acordeón, guía de color y odontograma interactivos.
+*/
+:root{
+  --ink:#1F1D1B;--ink-2:#2B2926;--ink-3:#55504A;--mute:#7A736B;
+  --sand:#E2CDAA;--sand-2:#EADCC3;--sand-d:#C9AE84;
+  --brown:#8A684B;--brown-2:#6E5139;
+  --grey:#F4F1EC;--grey-2:#ECE7DF;--line:#E4DED4;--white:#fff;
+  --r-xl:28px;--r-lg:24px;--r-md:18px;--r-sm:12px;
+  --ease:cubic-bezier(.23,1,.32,1);--ease-io:cubic-bezier(.77,0,.175,1);
+  --f:"Avenir Next","Avenir","Figtree",system-ui,sans-serif;
+  --f-num:"DIN Next Rounded","DIN Next Pro Rounded","Nunito",system-ui,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.6 var(--f);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:2px solid var(--brown);outline-offset:3px;border-radius:10px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.band{margin:0 12px;border-radius:var(--r-xl)}
+.sec{padding:clamp(72px,9vw,128px) 0}
+h1,h2,h3{margin:0;font-weight:500;text-wrap:balance}
+h1{font-size:clamp(44px,6.4vw,84px);line-height:1;letter-spacing:-.04em}
+h2{font-size:clamp(36px,4.4vw,54px);line-height:1.05;letter-spacing:-.035em}
+h3{font-size:23px;line-height:1.25;letter-spacing:-.015em}
+em{font-style:italic;font-weight:400}
+h1 em{color:var(--sand)}
+h2 em{color:var(--brown)}
+.dk h2 em{color:var(--sand)}
+p{margin:0}
+.lead{font-size:19px;color:var(--ink-3);max-width:52ch;line-height:1.55}
+.center{text-align:center}
+.tag{display:inline-flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 12px;font-size:13px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;margin-bottom:22px}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sand);box-shadow:0 0 0 3px rgba(226,205,170,.35)}
+.grey .tag{background:#fff}
+svg.i{width:20px;height:20px;flex:none}
+
+/* Botón con asterisco */
+.btn{display:inline-flex;align-items:center;gap:14px;height:54px;padding:0 6px 0 24px;border-radius:999px;font-weight:500;font-size:16px;white-space:nowrap;transition:transform 160ms var(--ease),background-color 220ms ease}
+.btn:active{transform:scale(.97)}
+.btn .ast{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;transition:transform 500ms var(--ease)}
+.btn .ast svg{width:16px;height:16px}
+.b-sand{background:var(--sand);color:var(--ink)}.b-sand .ast{background:var(--ink);color:var(--sand)}
+.b-dark{background:var(--ink);color:#fff}.b-dark .ast{background:var(--sand);color:var(--ink)}
+.b-white{background:#fff;color:var(--ink)}.b-white .ast{background:var(--ink);color:var(--sand)}
+@media (hover:hover) and (pointer:fine){
+  .btn:hover .ast{transform:rotate(90deg)}
+  .b-sand:hover{background:var(--sand-2)}
+  .b-dark:hover{background:var(--ink-2)}
+}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+
+/* Cabecera */
+header.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.82);backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);transition:box-shadow 300ms}
+header.top.stuck{box-shadow:0 1px 0 var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px;max-width:1240px;margin:0 auto;padding:0 32px}
+.word{font-weight:600;letter-spacing:.16em;font-size:17px;text-transform:uppercase;white-space:nowrap}
+.word small{font-weight:400;color:var(--mute);letter-spacing:.16em}
+.nav{display:flex;gap:30px;font-size:16px}
+.nav a{color:var(--mute);transition:color 200ms}
+.nav a.on,.nav a:hover{color:var(--ink)}
+.bar .btn{height:50px}
+.bar .btn .ast{width:38px;height:38px}
+.burger{display:none;width:48px;height:48px;border-radius:50%;background:var(--ink);place-items:center}
+.burger i{display:block;width:18px;height:1.5px;background:#fff;margin:4px 0;transition:transform 250ms var(--ease),opacity 200ms}
+.open .burger i:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
+.open .burger i:nth-child(2){opacity:0}
+.open .burger i:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
+.mmenu{display:none}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;min-height:min(780px,calc(100svh - 96px));display:flex;align-items:flex-end;color:#fff;background:#3a332d}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 2200ms var(--ease)}
+.loaded .hero>img{transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,18,16,.72) 0%,rgba(20,18,16,.35) 45%,rgba(20,18,16,.05) 75%),linear-gradient(0deg,rgba(20,18,16,.55),transparent 55%)}
+.h-in{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:1fr 360px;gap:40px;align-items:end;padding:clamp(28px,4vw,48px)}
+.h-pill{position:absolute;z-index:2;top:24px;display:inline-flex;align-items:center;gap:8px;border-radius:999px;font-size:13px;padding:7px 14px}
+.h-pill.l{left:24px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);letter-spacing:.1em;text-transform:uppercase;font-weight:500;font-size:12px}
+.h-pill.r{right:24px;background:#fff;color:var(--ink)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--sand)}
+.dot.live{background:#6DB27F;box-shadow:0 0 0 0 rgba(109,178,127,.6);animation:ping 2.4s var(--ease) infinite}
+@keyframes ping{70%{box-shadow:0 0 0 7px rgba(109,178,127,0)}100%{box-shadow:0 0 0 0 rgba(109,178,127,0)}}
+.hero h1{max-width:13ch;margin-bottom:24px}
+.hero .lead{color:rgba(255,255,255,.82);margin-bottom:30px;max-width:44ch}
+.glass{background:rgba(40,36,32,.42);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);border-radius:var(--r-lg)}
+.h-card{padding:20px}
+.h-card .who{display:flex;gap:12px;align-items:center;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.14);margin-bottom:14px}
+.h-card .who .m{width:42px;height:42px;border-radius:50%;background:var(--sand);color:var(--ink);display:grid;place-items:center;font:500 14px/1 var(--f-num)}
+.h-card .who b{display:block;font-weight:600;font-size:15px}
+.h-card .who span{font-size:13px;color:rgba(255,255,255,.7)}
+.h-card ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.h-card li{display:flex;gap:10px;align-items:center;font-size:16px}
+.ck{width:24px;height:24px;border-radius:50%;background:var(--sand);color:var(--ink);display:grid;place-items:center;flex:none}
+.ck svg{width:13px;height:13px}
+.h-card .hrs{margin-top:16px;display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.1);border-radius:14px;padding:12px 14px;font-size:14px}
+.h-card .hrs svg{color:var(--sand)}
+.ld{opacity:0;transform:translateY(24px);filter:blur(6px);transition:opacity 1000ms var(--ease),transform 1100ms var(--ease),filter 1000ms var(--ease);transition-delay:var(--d,0ms)}
+.loaded .ld{opacity:1;transform:none;filter:none}
+
+/* Marquesina */
+.mq{margin:12px 12px 0;background:var(--sand);border-radius:var(--r-lg);overflow:hidden;padding:20px 0}
+.track{display:flex;width:max-content;animation:slide 48s linear infinite}
+.mq:hover .track{animation-play-state:paused}
+.track span{display:inline-flex;align-items:center;gap:32px;padding-right:32px;font-size:22px;font-weight:500;white-space:nowrap;letter-spacing:-.01em}
+.track svg{width:22px;height:22px;color:var(--brown-2)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* Accesos rápidos */
+.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:44px}
+.qc{border-radius:var(--r-lg);padding:28px;background:var(--grey);display:flex;flex-direction:column;min-height:240px;transition:transform 400ms var(--ease),background-color 300ms}
+.qc .t{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:auto}
+.qc .ic{width:52px;height:52px;border-radius:50%;background:var(--sand);color:var(--ink);display:grid;place-items:center}
+.qc .n{font:400 15px/1 var(--f-num);color:var(--mute)}
+.qc h3{font-size:21px;margin:34px 0 8px}
+.qc p{font-size:16px;color:var(--ink-3)}
+.qc.s{background:var(--sand)}.qc.s .ic{background:var(--ink);color:var(--sand)}.qc.s .n{color:var(--ink-3)}
+.qc.d{background:var(--ink);color:#fff}.qc.d p{color:rgba(255,255,255,.7)}.qc.d .n{color:rgba(255,255,255,.55)}
+@media (hover:hover){.qc:hover{transform:translateY(-4px)}}
+.qc:active{transform:scale(.98)}
+
+/* Sobre nosotros */
+.grey{background:var(--grey)}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.about .lead{margin:22px 0 32px;font-size:18px}
+.agrid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;height:520px}
+.agrid>*{border-radius:var(--r-md);overflow:hidden;background:var(--grey-2)}
+.agrid img{width:100%;height:100%;object-fit:cover}
+.agrid .tall{grid-row:span 2}
+.agrid .sc{background:var(--sand);padding:22px;display:flex;flex-direction:column;justify-content:space-between}
+.agrid .sc .ic{width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--sand);display:grid;place-items:center}
+.agrid .sc p{font-size:20px;font-weight:500;line-height:1.3;letter-spacing:-.01em}
+
+/* Tratamientos */
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:48px}
+.shead .lead{margin-top:20px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.svc{background:var(--grey);border-radius:var(--r-lg);padding:8px;display:flex;flex-direction:column}
+.svc .ph{position:relative;border-radius:var(--r-md);overflow:hidden;aspect-ratio:1.6;background:var(--grey-2)}
+.svc .ph img{width:100%;height:100%;object-fit:cover;transition:transform 900ms var(--ease)}
+@media (hover:hover){.svc:hover .ph img{transform:scale(1.05)}}
+.svc .cat{position:absolute;top:14px;left:14px;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
+.svc .bd{padding:22px 18px 18px;display:flex;flex-direction:column;flex:1}
+.svc h3{font-size:26px;margin-bottom:10px}
+.svc p{color:var(--ink-3);font-size:16px;margin-bottom:22px}
+.svc .go{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-weight:500;font-size:16px}
+.svc .go .ast{width:32px;height:32px;border-radius:50%;background:var(--sand);display:grid;place-items:center;transition:transform 500ms var(--ease)}
+.svc .go .ast svg{width:14px;height:14px}
+@media (hover:hover){.svc .go:hover .ast{transform:rotate(90deg)}}
+
+/* Guía de color (estilo ORVESSA) */
+.shade{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(28px,4vw,56px);align-items:center}
+.shade .lead{margin:22px 0 30px;font-size:18px}
+.gcard{background:#fff;border-radius:var(--r-lg);padding:26px}
+.gcard .ends{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin-bottom:14px}
+.tabs{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:6px}
+.tab{display:flex;flex-direction:column;align-items:center;gap:7px}
+.tab i{display:block;width:100%;aspect-ratio:.62;border-radius:9px 9px 15px 15px;background:var(--c);box-shadow:inset 0 -6px 10px rgba(0,0,0,.07),inset 0 4px 6px rgba(255,255,255,.5),0 0 0 1px rgba(0,0,0,.05);transition:transform 350ms var(--ease),box-shadow 300ms}
+.tab small{font:400 12px/1 var(--f-num);color:var(--mute)}
+.tab.on i{transform:translateY(-7px);box-shadow:0 0 0 2px var(--ink),inset 0 -6px 10px rgba(0,0,0,.07)}
+.tab.on small{color:var(--ink);font-weight:500}
+.tab.goal i{box-shadow:0 0 0 2px var(--sand-d),inset 0 -6px 10px rgba(0,0,0,.07)}
+.tab:active i{transform:scale(.94)}
+.res{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin-top:22px}
+.res>div{display:flex;gap:14px;align-items:center;border-radius:var(--r-md);padding:14px 16px;background:var(--grey)}
+.res>div.g{background:var(--sand)}
+.res i{width:34px;height:52px;border-radius:7px 7px 12px 12px;background:var(--c);transition:background-color 400ms ease;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+.res small{display:block;font-size:13px;color:var(--ink-3)}
+.res b{font:400 30px/1 var(--f-num)}
+.res .to{width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--sand);display:grid;place-items:center}
+.res .to svg{width:16px;height:16px}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+
+/* CTA oscuro */
+.dk{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.dk .lead{color:rgba(255,255,255,.72)}
+.blob{position:absolute;right:-80px;top:-120px;width:300px;height:300px;border-radius:50%;background:var(--sand);display:grid;place-items:center}
+.blob svg{width:90px;height:90px;color:var(--ink);transform:translate(-30px,40px);animation:spin 28s linear infinite}
+@keyframes spin{to{transform:translate(-30px,40px) rotate(360deg)}}
+.cta{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center;position:relative}
+.cta .lead{margin:22px 0 32px}
+.ccard{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);border-radius:var(--r-lg);padding:6px 24px}
+.ccard a{display:flex;gap:16px;align-items:center;padding:18px 0}
+.ccard a+a{border-top:1px solid rgba(255,255,255,.12)}
+.ccard .ic{width:48px;height:48px;border-radius:50%;background:var(--sand);color:var(--ink);display:grid;place-items:center;flex:none}
+.ccard small{display:block;color:rgba(255,255,255,.6);font-size:14px}
+.ccard b{font-weight:600;font-size:17px}
+
+/* Enfoque */
+.appr{display:grid;grid-template-columns:1fr 1.2fr;gap:20px;margin-top:48px}
+.appr .ph{position:relative;border-radius:var(--r-lg);overflow:hidden;min-height:480px;background:var(--grey-2)}
+.appr .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.appr .ph .cap{position:absolute;left:16px;bottom:16px;max-width:300px;background:rgba(255,255,255,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:var(--r-md);padding:14px 18px;font-size:16px;font-weight:500;line-height:1.35}
+.fgrid4{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fc{border:1px solid var(--line);border-radius:var(--r-lg);padding:26px;display:flex;flex-direction:column;min-height:228px}
+.fc .t{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:auto}
+.fc .ic{width:52px;height:52px;border-radius:50%;background:var(--sand-2);color:var(--ink);display:grid;place-items:center}
+.fc .n{font:400 15px/1 var(--f-num);color:var(--mute)}
+.fc h3{font-size:21px;margin:30px 0 8px}
+.fc p{color:var(--ink-3);font-size:16px}
+.fc.s{background:var(--sand);border-color:var(--sand)}.fc.s .ic{background:var(--ink);color:var(--sand)}
+
+/* Equipo */
+.team{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.team .side{position:sticky;top:120px}
+.team .side .lead{margin:22px 0 30px;font-size:18px}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mem{background:var(--grey);border-radius:var(--r-lg);padding:24px;display:flex;flex-direction:column;min-height:250px;position:relative;overflow:hidden}
+.mem .t{display:flex;justify-content:space-between;align-items:flex-start}
+.mem .av{width:60px;height:60px;border-radius:50%;background:var(--sand);color:var(--ink);display:grid;place-items:center;font:400 20px/1 var(--f-num)}
+.mem .n{font:400 14px/1 var(--f-num);color:var(--mute)}
+.mem h3{font-size:21px;margin:auto 0 4px;padding-top:28px;padding-right:40px}
+.mem .r{padding-right:44px}
+.mem .r{color:var(--ink-3);font-size:15px}
+.mem .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows 450ms var(--ease)}
+.mem .more>div{overflow:hidden}
+.mem .more p{padding-top:12px;font-size:15px;color:var(--ink-3)}
+.mem.open .more{grid-template-rows:1fr}
+.mem .pm{position:absolute;right:20px;bottom:20px;width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;transition:transform 450ms var(--ease),background-color 300ms,color 300ms}
+.mem .pm svg{width:15px;height:15px}
+.mem.open .pm{transform:rotate(45deg);background:var(--ink);color:#fff}
+.mem.d{background:var(--ink);color:#fff}.mem.d .r,.mem.d .more p{color:rgba(255,255,255,.7)}.mem.d .n{color:rgba(255,255,255,.55)}
+.mem.d .pm{background:var(--sand);color:var(--ink)}
+.staff{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border:1px solid var(--line);border-radius:var(--r-lg);padding:20px 24px}
+.staff small{display:block;color:var(--mute);font-size:14px}
+.staff b{font-weight:600}
+
+/* Galería tecnología */
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:48px}
+.gi{position:relative;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:.72;background:var(--grey-2)}
+.gi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 900ms var(--ease)}
+@media (hover:hover){.gi:hover img{transform:scale(1.05)}}
+.gi .cap{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(255,255,255,.84);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:var(--r-md);padding:14px 16px}
+.gi .cap b{display:block;font-weight:600;font-size:17px}
+.gi .cap span{font-size:14px;color:var(--ink-3)}
+
+/* Opiniones */
+.rev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:48px}
+.rc{background:#fff;border-radius:var(--r-lg);padding:28px;display:flex;flex-direction:column;min-height:300px}
+.stars{display:flex;gap:4px;color:var(--ink)}
+.stars svg{width:16px;height:16px}
+.rc blockquote{margin:18px 0 28px;font-size:18px;line-height:1.5}
+.rc .who{margin-top:auto;display:flex;gap:12px;align-items:center}
+.rc .av{width:48px;height:48px;border-radius:50%;background:var(--sand);display:grid;place-items:center;font:500 16px/1 var(--f-num)}
+.rc .who b{display:block;font-weight:600}
+.rc .who span{font-size:14px;color:var(--mute)}
+.more-rev{display:flex;justify-content:center;margin-top:36px}
+
+/* Reserva + odontograma */
+.book{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:start}
+.book .side .lead{margin:22px 0 28px;font-size:18px}
+.info{background:#fff;border-radius:var(--r-lg);padding:8px 22px}
+.info>div{display:flex;gap:14px;align-items:flex-start;padding:16px 0}
+.info>div+div{border-top:1px solid var(--line)}
+.info .ic{width:44px;height:44px;border-radius:50%;background:var(--sand-2);display:grid;place-items:center;flex:none}
+.info small{display:block;color:var(--mute);font-size:14px}
+.info p{font-weight:500;font-size:16px}
+.info .now{color:var(--brown);font-weight:600}
+.form{background:#fff;border-radius:var(--r-xl);padding:clamp(24px,3.5vw,40px)}
+.lbl{display:block;font-size:15px;color:var(--ink-3);margin:20px 0 10px;font-weight:500}
+.lbl:first-child{margin-top:0}
+.reasons{display:flex;flex-wrap:wrap;gap:8px}
+.reasons button{height:44px;padding:0 18px;border-radius:999px;background:var(--grey);transition:background-color 250ms,color 250ms,transform 160ms var(--ease)}
+.reasons button:active{transform:scale(.96)}
+.reasons button[aria-pressed=true]{background:var(--ink);color:#fff}
+.chart{background:var(--grey);border-radius:var(--r-md);padding:14px 18px;display:grid;grid-template-columns:1fr 180px;gap:14px;align-items:center}
+.chart svg{width:100%;height:auto}
+.chart .t circle{fill:#fff;stroke:#CFC3B1;stroke-width:1.2;transition:fill 200ms,stroke 200ms}
+.chart .t text{font:500 8px var(--f-num);fill:var(--ink-3);pointer-events:none}
+.chart .t{cursor:pointer}
+.chart .t.w circle{stroke-dasharray:2 2}
+@media (hover:hover){.chart .t:hover circle{fill:var(--sand-2)}}
+.chart .t.sel circle{fill:var(--ink);stroke:var(--ink)}
+.chart .t.sel text{fill:var(--sand)}
+.chart .t:focus-visible{outline:none}
+.chart .t:focus-visible circle{stroke:var(--brown);stroke-width:2.2}
+.chart .jaw{font:600 7px var(--f);fill:var(--mute);letter-spacing:.12em}
+.chart aside{font-size:14px;color:var(--ink-3)}
+.chart aside b{display:block;color:var(--ink);font-size:17px;margin-bottom:6px;font-weight:600}
+.chart aside button{margin-top:10px;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.inp{width:100%;height:54px;border-radius:14px;border:1px solid var(--line);background:var(--grey);padding:0 18px;font-size:16px;transition:border-color 200ms,box-shadow 200ms,background-color 200ms}
+.inp:focus{outline:none;border-color:var(--ink);background:#fff;box-shadow:0 0 0 3px rgba(226,205,170,.5)}
+.inp[aria-invalid=true]{border-color:#B5523B;background:#fff}
+.err{display:block;color:#A8452F;font-size:13px;min-height:18px;margin-top:5px}
+.send{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:10px}
+.send p{font-size:14px;color:var(--mute);max-width:32ch}
+.sent{display:none;margin-top:16px;padding:14px 18px;border-radius:14px;background:var(--sand-2);font-size:15px}
+.sent.show{display:block}
+
+/* Preguntas */
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.help{margin-top:36px;background:var(--grey);border-radius:var(--r-lg);padding:26px}
+.help .ic{width:46px;height:46px;border-radius:50%;background:var(--sand);display:grid;place-items:center;margin-bottom:18px}
+.help p{color:var(--ink-3);margin-bottom:22px}
+.acc{display:grid;gap:12px}
+.qi{border:1px solid var(--line);border-radius:var(--r-md);transition:background-color 300ms,border-color 300ms}
+.qi.on{background:var(--grey);border-color:var(--grey)}
+.qh{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 22px 22px 24px;text-align:left;font-size:19px;font-weight:500;letter-spacing:-.01em}
+.qh .pm{width:40px;height:40px;border-radius:50%;background:var(--grey);display:grid;place-items:center;flex:none;transition:transform 450ms var(--ease),background-color 300ms,color 300ms}
+.qh .pm svg{width:16px;height:16px}
+.qi.on .qh .pm{transform:rotate(45deg);background:var(--ink);color:#fff}
+.qb{display:grid;grid-template-rows:0fr;transition:grid-template-rows 450ms var(--ease)}
+.qi.on .qb{grid-template-rows:1fr}
+.qb>div{overflow:hidden}
+.qb p{padding:0 80px 24px 24px;color:var(--ink-3);opacity:0;transform:translateY(-6px);transition:opacity 300ms ease,transform 400ms var(--ease)}
+.qi.on .qb p{opacity:1;transform:none;transition-delay:100ms}
+
+/* Ubicación */
+.loc{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+.loc .info{margin:26px 0 26px}
+.map{border-radius:var(--r-lg);overflow:hidden;min-height:460px;background:var(--grey-2)}
+.map iframe{width:100%;height:100%;min-height:460px;border:0;filter:grayscale(.75) sepia(.12) contrast(.95)}
+
+/* Pie */
+footer{margin:12px;border-radius:var(--r-xl);background:var(--ink);color:#fff;padding:clamp(48px,6vw,72px) 0 28px;overflow:hidden}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1.2fr 1fr;gap:32px}
+.fg .logo{display:flex;align-items:center;gap:12px}
+.fg .logo .m{width:46px;height:46px;border-radius:50%;background:var(--sand);color:var(--ink);display:grid;place-items:center;font:500 16px/1 var(--f-num)}
+.fg .claim{font-size:26px;font-weight:500;line-height:1.2;letter-spacing:-.02em;margin:22px 0 26px;max-width:16ch}
+.fg h4{margin:0 0 18px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.55);font-weight:500}
+.fg ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;color:rgba(255,255,255,.85)}
+.fg li small{display:block;color:rgba(255,255,255,.55);font-size:14px}
+.fg a{transition:color 200ms}
+@media (hover:hover){.fg a:hover{color:var(--sand)}}
+.giant{font-weight:600;font-size:clamp(44px,14vw,200px);line-height:1.12;padding-top:.06em;letter-spacing:-.04em;color:#34312D;text-align:center;margin:64px 0 40px;white-space:nowrap;overflow:hidden;user-select:none}
+.legal{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.12);padding-top:24px;font-size:14px;color:rgba(255,255,255,.65)}
+.legal nav{display:flex;gap:22px;flex-wrap:wrap}
+
+/* WhatsApp flotante */
+.wa{position:fixed;right:20px;bottom:20px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 12px 30px -10px rgba(0,0,0,.35);transform:translateY(150%);transition:transform 500ms var(--ease)}
+.wa.show{transform:none}
+.wa:active{transform:scale(.94)}
+.wa svg{width:28px;height:28px}
+
+/* Revelado escalonado */
+.js [data-r]{opacity:0;transform:translateY(32px) scale(.98);filter:blur(8px);transition:opacity 900ms var(--ease),transform 1000ms var(--ease),filter 900ms var(--ease);transition-delay:var(--d,0ms)}
+.js [data-r].in{opacity:1;transform:none;filter:none}
+
+/* Responsive */
+@media (max-width:1080px){
+  .nav,.bar>.btn{display:none}
+  .burger{display:grid}
+  .mmenu{display:grid;gap:2px;position:absolute;left:16px;right:16px;top:72px;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:10px;box-shadow:0 24px 48px -24px rgba(31,29,27,.35);transform-origin:top right;transform:scale(.96) translateY(-6px);opacity:0;pointer-events:none;transition:transform 250ms var(--ease),opacity 200ms ease}
+  .open .mmenu{transform:none;opacity:1;pointer-events:auto}
+  .mmenu a{padding:14px;border-radius:12px;font-size:18px}
+  .mmenu .btn{margin-top:8px;justify-content:space-between;padding-left:22px}
+  .h-in{grid-template-columns:1fr}
+  .h-card{max-width:420px}
+  .quick{grid-template-columns:1fr 1fr}
+  .about,.shade,.cta,.team,.book,.faq,.loc{grid-template-columns:1fr}
+  .team .side{position:static}
+  .cards,.rev{grid-template-columns:1fr 1fr}
+  .gal{grid-template-columns:1fr 1fr}
+  .appr{grid-template-columns:1fr}
+  .fg{grid-template-columns:1fr 1fr}
+}
+@media (max-width:700px){
+  .wrap,.bar{padding:0 18px}
+  .band{margin:0 8px}
+  .mq{margin:8px 8px 0}
+  .hero{min-height:0}
+  .h-in{padding-top:84px}
+  .agrid .sc{padding:16px}
+  .agrid .sc p{font-size:16px}
+  .h-pill.r{display:none}
+  .quick,.cards,.rev,.mgrid,.fgrid4{grid-template-columns:1fr}
+  .agrid{height:auto;grid-template-rows:200px 200px}
+  .tabs{grid-template-columns:repeat(8,minmax(0,1fr));row-gap:16px}
+  .res{grid-template-columns:1fr}
+  .res .to{justify-self:center;transform:rotate(90deg)}
+  .chart{grid-template-columns:1fr}
+  .g2{grid-template-columns:1fr}
+  .qb p{padding-right:24px}
+  .gal{grid-template-columns:1fr 1fr}
+  .gi{aspect-ratio:.8}
+  .fg{grid-template-columns:1fr}
+  .blob{width:200px;height:200px;right:-90px;top:-90px}
+}
+@media (max-width:440px){.gal{grid-template-columns:1fr}.gi{aspect-ratio:1.1}.btns .btn{width:100%;justify-content:space-between}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js [data-r],.ld{transform:none;filter:none;transition:opacity 300ms ease}
+  .hero>img{transform:none;transition:none}
+  .track,.blob svg,.dot.live{animation:none}
+}
+@media (prefers-reduced-transparency:reduce){.glass{background:rgba(40,36,32,.92);backdrop-filter:none;-webkit-backdrop-filter:none}header.top{background:#fff;backdrop-filter:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-ast" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17M9 15l2 2 4-4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.1A8 8 0 1 1 20 12z"/></symbol>
+  <symbol id="i-q" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.7M12 16.8h.01"/></symbol>
+  <symbol id="i-tooth" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 3.5c-2.5 0-4 2-4 4.6 0 2.2 1 3.4 1.6 5.4.7 2.4.8 7 2.7 7 1.6 0 1.6-3.6 2.2-5.4.4-1.1 1-1.6 2-1.6s1.6.5 2 1.6c.6 1.8.6 5.4 2.2 5.4 1.9 0 2-4.6 2.7-7 .6-2 1.6-3.2 1.6-5.4 0-2.6-1.5-4.6-4-4.6-1.8 0-2.6 1-4.5 1s-2.7-1-4.5-1z"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.5c0 1.2 2.5 2.8 5.5 2.8s5.5-1.6 5.5-2.8V11M21.5 9v5"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="3"/><path d="M9 3h6v3H9zM9 11h6M9 15h4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5.5c0 4.4 3 8 7 9.5 4-1.5 7-5.1 7-9.5V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.2 21.8l5.1-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.5 2.5 0 0 0 1.7-1.2 2 2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></symbol>
+</defs></svg>
+
+<header class="top" id="top">
+  <div class="bar">
+    <a href="#inicio" class="word" aria-label="AR Clínica Dental, inicio">AR <small>Clínica Dental</small></a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#inicio" class="on">Inicio</a><a href="#clinica">La clínica</a><a href="#tratamientos">Tratamientos</a><a href="#equipo">Equipo</a><a href="#opiniones">Opiniones</a><a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn b-dark" href="#cita">Pedir cita<span class="ast"><svg><use href="#i-ast"/></svg></span></a>
+    <button class="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mmenu"><span><i></i><i></i><i></i></span></button>
+  </div>
+  <div class="mmenu" id="mmenu">
+    <a href="#clinica">La clínica</a><a href="#tratamientos">Tratamientos</a><a href="#equipo">Equipo</a><a href="#opiniones">Opiniones</a><a href="#contacto">Contacto</a>
+    <a class="btn b-dark" href="#cita">Pedir cita<span class="ast"><svg><use href="#i-ast"/></svg></span></a>
+  </div>
+</header>
+
+<main>
+<!-- Hero -->
+<section class="band hero" id="inicio">
+  <img src="https://images.unsplash.com/photo-1777331903190-341a3dd0441b?auto=format&fit=crop&w=1800&q=80" alt="Dentista conversando con una paciente en el gabinete" fetchpriority="high">
+  <span class="h-pill l ld"><span class="dot"></span>Tu clínica dental en Tarragona</span>
+  <span class="h-pill r ld" style="--d:100ms"><span class="dot" id="nowDot"></span><span id="nowTxt">Pide cita por WhatsApp</span></span>
+  <div class="h-in">
+    <div>
+      <h1 class="ld" style="--d:120ms">Cuidamos tu sonrisa para que <em>dure toda la vida.</em></h1>
+      <p class="lead ld" style="--d:220ms">En AR Clínica Dental unimos especialistas con máster, tecnología de última generación y un trato cercano para toda la familia.</p>
+      <div class="btns ld" style="--d:320ms">
+        <a class="btn b-sand" href="#cita">Pedir cita<span class="ast"><svg><use href="#i-ast"/></svg></span></a>
+        <a class="btn b-white" href="#tratamientos">Ver tratamientos<span class="ast"><svg><use href="#i-ast"/></svg></span></a>
+      </div>
+    </div>
+    <div class="h-card glass ld" style="--d:420ms">
+      <div class="who"><span class="m">AR</span><div><b>AR Clínica Dental</b><span>C/ Torres Jordi 10 · Tarragona</span></div></div>
+      <ul>
+        <li><span class="ck"><svg><use href="#i-check"/></svg></span>Especialistas con máster</li>
+        <li><span class="ck"><svg><use href="#i-check"/></svg></span>Radiología 3D y escáner intraoral</li>
+        <li><span class="ck"><svg><use href="#i-check"/></svg></span>Trato cercano y familiar</li>
+      </ul>
+      <div class="hrs"><svg class="i"><use href="#i-clock"/></svg>L–J 9:30–13:00 y 15:00–20:00 · V 9:30–13:00</div>
+    </div>
+  </div>
+</section>
+
+<div class="mq" aria-label="Tratamientos">
+  <div class="track" id="mq"></div>
+</div>
+
+<!-- Accesos -->
+<section class="sec wrap" style="padding-bottom:clamp(64px,8vw,104px)">
+  <h2 data-r>Aquí para todo lo que tu sonrisa necesite</h2>
+  <p class="lead" data-r style="margin-top:18px">Tanto si vienes a una revisión como si quieres valorar un tratamiento, te lo ponemos fácil para dar el siguiente paso.</p>
+  <div class="quick">
+    <a class="qc s" data-r href="#cita"><div class="t"><span class="ic"><svg class="i"><use href="#i-cal"/></svg></span><span class="n">01</span></div><h3>Pide tu cita</h3><p>Por WhatsApp o por teléfono, cuando mejor te venga.</p></a>
+    <a class="qc" data-r style="--d:80ms" href="#tratamientos"><div class="t"><span class="ic"><svg class="i"><use href="#i-tooth"/></svg></span><span class="n">02</span></div><h3>Tratamientos</h3><p>Descubre qué especialidad encaja con lo que necesitas.</p></a>
+    <a class="qc" data-r style="--d:160ms" href="https://wa.me/34638848009" target="_blank" rel="noopener"><div class="t"><span class="ic"><svg class="i"><use href="#i-chat"/></svg></span><span class="n">03</span></div><h3>Pregúntanos</h3><p>¿Tienes dudas? Escríbenos antes de tu visita.</p></a>
+    <a class="qc d" data-r style="--d:240ms" href="#contacto"><div class="t"><span class="ic"><svg class="i"><use href="#i-pin"/></svg></span><span class="n">04</span></div><h3>Cómo llegar</h3><p>Dirección, horario y mapa de la clínica.</p></a>
+  </div>
+</section>
+
+<!-- Sobre nosotros -->
+<section class="band grey" id="clinica">
+  <div class="wrap sec about">
+    <div>
+      <span class="tag" data-r>Conoce AR Clínica Dental</span>
+      <h2 data-r>Una clínica que te pone a ti y a tu sonrisa primero.</h2>
+      <p class="lead" data-r>Liderada por la Dra. Sunchana Romanic, especialista en periodoncia, implantología y estética, nuestra prioridad es la prevención: preservar y alargar la vida de tu sonrisa. Te atendemos con un trato cercano y personalizado, a ti y a toda tu familia.</p>
+      <a class="btn b-white" data-r href="#equipo">Conocer al equipo<span class="ast"><svg><use href="#i-ast"/></svg></span></a>
+    </div>
+    <div class="agrid" data-r style="--d:120ms">
+      <div class="tall"><img loading="lazy" src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=700&q=75" alt="Gabinete dental de la clínica"></div>
+      <div class="sc"><span class="ic"><svg class="i"><use href="#i-shield"/></svg></span><p>La prevención es la mejor forma de cuidar tu sonrisa.</p></div>
+      <div><img loading="lazy" src="https://images.unsplash.com/photo-1762625570087-6d98fca29531?auto=format&fit=crop&w=700&q=75" alt="Sala de espera tranquila"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Tratamientos -->
+<section class="sec wrap" id="tratamientos">
+  <div class="shead">
+    <div>
+      <span class="tag" data-r>Nuestros tratamientos</span>
+      <h2 data-r>Cuidado completo para cada <em>etapa</em> de tu sonrisa</h2>
+      <p class="lead" data-r>Especialistas en cirugía de implantes, estética periodontal, ortodoncia invisible y estética dental.</p>
+    </div>
+    <a class="btn b-dark" data-r href="#cita">Pedir cita<span class="ast"><svg><use href="#i-ast"/></svg></span></a>
+  </div>
+  <div class="cards" id="svc"></div>
+</section>
+
+<!-- Guía de color -->
+<section class="band grey">
+  <div class="wrap sec shade">
+    <div>
+      <span class="tag" data-r>Estética dental</span>
+      <h2 data-r>Descubre tu tono, imagina tu <em>objetivo</em></h2>
+      <p class="lead" data-r>Los dentistas medimos el color de los dientes con la guía VITA clásica de 16 tonos, ordenada aquí del más claro al más oscuro. Toca el tono más parecido al tuyo para ver un objetivo habitual tras un tratamiento estético.</p>
+      <a class="btn b-dark" data-r href="#cita">Valorar mi sonrisa<span class="ast"><svg><use href="#i-ast"/></svg></span></a>
+    </div>
+    <div class="gcard" data-r style="--d:120ms">
+      <div class="ends"><span>Más claro</span><span>Más oscuro</span></div>
+      <div class="tabs" id="tabs" role="radiogroup" aria-label="Guía de color VITA"></div>
+      <div class="res">
+        <div><i id="cNow"></i><span><small>Tu tono hoy</small><b id="tNow">A3</b></span></div>
+        <span class="to" aria-hidden="true"><svg><use href="#i-right"/></svg></span>
+        <div class="g"><i id="cGoal"></i><span><small>Objetivo habitual</small><b id="tGoal">B2</b></span></div>
+      </div>
+      <p class="note">Orientativo. El resultado real depende de tu caso y lo valoramos en consulta.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA oscuro -->
+<section class="sec wrap" style="padding-bottom:0">
+  <div class="dk" style="border-radius:var(--r-xl);padding:clamp(36px,5vw,64px)">
+    <div class="blob" aria-hidden="true"><svg><use href="#i-ast"/></svg></div>
+    <div class="cta">
+      <div>
+        <h2 data-r>¿Lista para hacer de tu sonrisa una prioridad?</h2>
+        <p class="lead" data-r>Nuestro equipo está aquí para resolver tus dudas y ayudarte a planificar tu próxima visita.</p>
+        <a class="btn b-sand" data-r href="https://wa.me/34638848009" target="_blank" rel="noopener">Pedir cita por WhatsApp<span class="ast"><svg><use href="#i-ast"/></svg></span></a>
+      </div>
+      <div class="ccard" data-r style="--d:120ms">
+        <a href="tel:+34977421123"><span class="ic"><svg class="i"><use href="#i-phone"/></svg></span><span><small>Llama a la clínica</small><b>977 421 123</b></span></a>
+        <a href="https://wa.me/34638848009" target="_blank" rel="noopener"><span class="ic"><svg class="i"><use href="#i-wa"/></svg></span><span><small>WhatsApp y móvil</small><b>638 848 009</b></span></a>
+        <a href="mailto:hola@arclinicadental.es"><span class="ic"><svg class="i"><use href="#i-mail"/></svg></span><span><small>Escríbenos</small><b>hola@arclinicadental.es</b></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Enfoque -->
+<section class="sec wrap">
+  <span class="tag" data-r>Nuestra forma de trabajar</span>
+  <h2 data-r>Una mejor atención empieza<br>con una mejor experiencia.</h2>
+  <div class="appr">
+    <div class="ph" data-r><img loading="lazy" src="https://images.unsplash.com/photo-1606811842243-af7e16970c1f?auto=format&fit=crop&w=900&q=75" alt="Dentista explicando un tratamiento a una paciente"><span class="cap">Te explicamos cada opción y cada paso con palabras claras.</span></div>
+    <div class="fgrid4">
+      <div class="fc" data-r style="--d:60ms"><div class="t"><span class="ic"><svg class="i"><use href="#i-cap"/></svg></span><span class="n">01</span></div><h3>Especialistas con máster</h3><p>Cada tratamiento lo realiza un profesional formado en esa área.</p></div>
+      <div class="fc" data-r style="--d:120ms"><div class="t"><span class="ic"><svg class="i"><use href="#i-cube"/></svg></span><span class="n">02</span></div><h3>Tecnología 3D</h3><p>CBCT y escáner intraoral para diagnosticar con precisión.</p></div>
+      <div class="fc" data-r style="--d:180ms"><div class="t"><span class="ic"><svg class="i"><use href="#i-list"/></svg></span><span class="n">03</span></div><h3>Solo lo que necesitas</h3><p>Presupuesto claro antes de empezar y financiación si la necesitas.</p></div>
+      <div class="fc s" data-r style="--d:240ms"><div class="t"><span class="ic"><svg class="i"><use href="#i-shield"/></svg></span><span class="n">04</span></div><h3>La prevención primero</h3><p>Revisiones e higiene para alargar la vida de tus dientes.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Equipo -->
+<section class="band grey" id="equipo">
+  <div class="wrap sec team">
+    <div class="side">
+      <span class="tag" data-r>Nuestro equipo</span>
+      <h2 data-r>Un equipo de <em>especialistas</em> a tu lado.</h2>
+      <p class="lead" data-r>Todo nuestro equipo médico cuenta con altas especialidades y másteres.</p>
+      <a class="btn b-dark" data-r href="#cita">Pedir cita<span class="ast"><svg><use href="#i-ast"/></svg></span></a>
+    </div>
+    <div class="mgrid" id="team"></div>
+  </div>
+</section>
+
+<!-- Tecnología e instalaciones -->
+<section class="sec wrap center">
+  <span class="tag" data-r>Tecnología e instalaciones</span>
+  <h2 data-r>Pensada para tu comodidad.</h2>
+  <p class="lead" data-r style="margin:18px auto 0">Equipos de última generación y espacios cálidos para que cada visita sea tranquila. Imágenes ilustrativas.</p>
+  <div class="gal" style="text-align:left">
+    <figure class="gi" data-r style="margin:0"><img loading="lazy" src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=700&q=75" alt="Revisión de radiografías 3D"><figcaption class="cap"><b>Radiología 3D (CBCT)</b><span>Hueso, raíces y nervios en 3D</span></figcaption></figure>
+    <figure class="gi" data-r style="--d:80ms;margin:0"><img loading="lazy" src="https://images.unsplash.com/photo-1674775372064-8c75d3f8c757?auto=format&fit=crop&w=700&q=75" alt="Exploración intraoral"><figcaption class="cap"><b>Escáner intraoral</b><span>Sin pastas ni moldes</span></figcaption></figure>
+    <figure class="gi" data-r style="--d:160ms;margin:0"><img loading="lazy" src="https://images.unsplash.com/photo-1728342057953-94bfad8f0e7e?auto=format&fit=crop&w=700&q=75" alt="Gabinete dental"><figcaption class="cap"><b>Gabinetes</b><span>Luminosos y actuales</span></figcaption></figure>
+    <figure class="gi" data-r style="--d:240ms;margin:0"><img loading="lazy" src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=700&q=75" alt="Dentista mostrando el diagnóstico en pantalla"><figcaption class="cap"><b>Diagnóstico en pantalla</b><span>Ves lo mismo que nosotros</span></figcaption></figure>
+  </div>
+</section>
+
+<!-- Opiniones -->
+<section class="band grey" id="opiniones">
+  <div class="wrap sec center">
+    <span class="tag" data-r>Opiniones de pacientes</span>
+    <h2 data-r>Lo que dicen nuestros pacientes.</h2>
+    <p class="lead" data-r style="margin:18px auto 0">Reseñas reales de Google, resumidas.</p>
+    <div class="rev" id="rev" style="text-align:left"></div>
+    <div class="more-rev" data-r><a class="btn b-dark" href="https://maps.app.goo.gl/5BQbqqEg2QPCAaUS8" target="_blank" rel="noopener">Ver todas en Google<span class="ast"><svg><use href="#i-ast"/></svg></span></a></div>
+  </div>
+</section>
+
+<!-- Reserva -->
+<section class="sec wrap" id="cita">
+  <div class="book">
+    <div class="side">
+      <span class="tag" data-r>Pide tu cita</span>
+      <h2 data-r>Reserva tu visita en un <em>minuto</em>.</h2>
+      <p class="lead" data-r>Elige el motivo y tus preferencias. Al enviar, se abre WhatsApp con tu mensaje listo para mandarlo a la clínica.</p>
+      <div class="info grey" data-r style="background:var(--grey)">
+        <div><span class="ic" style="background:#fff"><svg class="i"><use href="#i-clock"/></svg></span><div><small>Hoy</small><p id="todayTxt">L–J 9:30–13:00 y 15:00–20:00</p></div></div>
+        <div><span class="ic" style="background:#fff"><svg class="i"><use href="#i-phone"/></svg></span><div><small>¿Prefieres llamar?</small><p><a href="tel:+34977421123">977 421 123</a></p></div></div>
+      </div>
+    </div>
+    <form class="form" id="form" novalidate data-r style="--d:120ms;border:1px solid var(--line)">
+      <span class="lbl" id="rLbl">Motivo de la visita</span>
+      <div class="reasons" id="reasons" role="group" aria-labelledby="rLbl"></div>
+      <span class="lbl">¿Te molesta algún diente? (opcional) Tócalo en el esquema</span>
+      <div class="chart">
+        <svg id="teeth" viewBox="0 10 300 196" role="group" aria-label="Esquema dental"></svg>
+        <aside><b id="toothSel">Ninguno seleccionado</b>Numeración dental internacional. Los dientes con borde discontinuo son las muelas del juicio.<br><button type="button" id="toothClr">Quitar selección</button></aside>
+      </div>
+      <div class="g2">
+        <div><label class="lbl" for="fName">Nombre y apellidos</label><input class="inp" id="fName" autocomplete="name" placeholder="Laura García"><span class="err" id="eName"></span></div>
+        <div><label class="lbl" for="fTel">Teléfono</label><input class="inp" id="fTel" type="tel" autocomplete="tel" inputmode="tel" placeholder="600 000 000"><span class="err" id="eTel"></span></div>
+        <div><label class="lbl" for="fDate">Día preferido</label><input class="inp" id="fDate" type="date"></div>
+        <div><label class="lbl" for="fTime">Franja horaria</label><select class="inp" id="fTime"><option>Mañana (9:30–13:00)</option><option>Tarde (15:00–20:00, lunes a jueves)</option><option>Me da igual</option></select></div>
+      </div>
+      <div class="send">
+        <p>¿Primera visita? Te escuchamos, revisamos tu boca y te explicamos las opciones.</p>
+        <button class="btn b-dark" type="submit">Enviar por WhatsApp<span class="ast"><svg><use href="#i-wa"/></svg></span></button>
+      </div>
+      <p class="sent" id="sent" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<!-- Preguntas -->
+<section class="sec wrap" style="padding-top:0">
+  <div class="faq">
+    <div>
+      <span class="tag" data-r>Conviene saber</span>
+      <h2 data-r>¿Dudas sobre tu visita?</h2>
+      <div class="help" data-r>
+        <span class="ic"><svg class="i"><use href="#i-q"/></svg></span>
+        <p>¿Tienes una pregunta que no aparece aquí? Nuestro equipo te ayuda encantado antes de tu visita.</p>
+        <a class="btn b-dark" href="https://wa.me/34638848009" target="_blank" rel="noopener">Escríbenos<span class="ast"><svg><use href="#i-ast"/></svg></span></a>
+      </div>
+    </div>
+    <div class="acc" id="faq"></div>
+  </div>
+</section>
+
+<!-- Ubicación -->
+<section class="band grey" id="contacto">
+  <div class="wrap sec loc">
+    <div>
+      <span class="tag" data-r>Visítanos</span>
+      <h2 data-r>Te esperamos en Tarragona.</h2>
+      <div class="info" data-r>
+        <div><span class="ic"><svg class="i"><use href="#i-pin"/></svg></span><div><small>Dirección</small><p>C/ Torres Jordi 10, local 11, 43005 Tarragona</p></div></div>
+        <div><span class="ic"><svg class="i"><use href="#i-clock"/></svg></span><div><small>Horario</small><p>Lunes a jueves: 9:30–13:00 y 15:00–20:00<br>Viernes: 9:30–13:00 <span class="now" id="locNow"></span></p></div></div>
+        <div><span class="ic"><svg class="i"><use href="#i-phone"/></svg></span><div><small>Teléfono y WhatsApp</small><p><a href="tel:+34977421123">977 421 123</a> · <a href="https://wa.me/34638848009" target="_blank" rel="noopener">638 848 009</a></p></div></div>
+        <div><span class="ic"><svg class="i"><use href="#i-mail"/></svg></span><div><small>Email</small><p><a href="mailto:hola@arclinicadental.es">hola@arclinicadental.es</a></p></div></div>
+      </div>
+      <a class="btn b-dark" data-r href="https://maps.app.goo.gl/5BQbqqEg2QPCAaUS8" target="_blank" rel="noopener">Cómo llegar<span class="ast"><svg><use href="#i-ast"/></svg></span></a>
+    </div>
+    <div class="map" data-r style="--d:120ms">
+      <iframe title="Mapa de AR Clínica Dental" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=AR%20Cl%C3%ADnica%20Dental%2C%20Carrer%20Torres%20Jordi%2010%2C%2043005%20Tarragona&z=16&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div>
+        <div class="logo"><span class="m">AR</span><span class="word" style="font-size:16px">AR <small style="color:rgba(255,255,255,.6)">Clínica Dental</small></span></div>
+        <p class="claim">Cuidamos tu sonrisa para que dure.</p>
+        <a class="btn b-sand" href="#cita">Pedir cita<span class="ast"><svg><use href="#i-ast"/></svg></span></a>
+      </div>
+      <div><h4>Explorar</h4><ul><li><a href="#clinica">La clínica</a></li><li><a href="#tratamientos">Tratamientos</a></li><li><a href="#equipo">Equipo</a></li><li><a href="#opiniones">Opiniones</a></li><li><a href="#contacto">Contacto</a></li></ul></div>
+      <div><h4>Visita y contacto</h4><ul><li>C/ Torres Jordi 10, local 11, 43005 Tarragona</li><li><a href="tel:+34977421123">977 421 123</a></li><li><a href="https://wa.me/34638848009" target="_blank" rel="noopener">WhatsApp 638 848 009</a></li><li><a href="mailto:hola@arclinicadental.es">hola@arclinicadental.es</a></li><li><a href="https://www.instagram.com/ar.odontolegs/" target="_blank" rel="noopener">@ar.odontolegs</a></li></ul></div>
+      <div><h4>Horario</h4><ul><li><small>Lunes – jueves</small>9:30–13:00 · 15:00–20:00</li><li><small>Viernes</small>9:30–13:00</li><li><small>Sábado y domingo</small>Cerrado</li></ul></div>
+    </div>
+    <div class="giant" aria-hidden="true">AR CLÍNICA</div>
+    <div class="legal"><span>© <span id="yr">2026</span> AR Clínica Dental · Registre sanitari E43758620</span><nav aria-label="Legal"><a href="#">Aviso legal</a><a href="#">Privacidad</a><a href="#">Cookies</a></nav></div>
+  </div>
+</footer>
+
+<a class="wa" id="wa" href="https://wa.me/34638848009" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg><use href="#i-wa"/></svg></a>
+
+<script>
+{
+  document.documentElement.classList.add('js');
+  const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+  const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const U=(id,w)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=75`;
+  const ast='<span class="ast"><svg><use href="#i-ast"/></svg></span>';
+
+  /* Horario y estado */
+  const H={1:[[570,780],[900,1200]],2:[[570,780],[900,1200]],3:[[570,780],[900,1200]],4:[[570,780],[900,1200]],5:[[570,780]],6:[],0:[]};
+  const DN=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  const fm=m=>`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`;
+  const now=new Date(),dw=now.getDay(),mins=now.getHours()*60+now.getMinutes();
+  const open=H[dw].some(([a,b])=>mins>=a&&mins<b);
+  const next=()=>{for(let k=0;k<8;k++){const d=(dw+k)%7;for(const [a] of H[d]){if(k>0||a>mins)return{d,a,k}}}};
+  if(open){$('#nowDot').classList.add('live');$('#nowTxt').textContent='Abierto ahora';$('#locNow').textContent='· Abierto ahora'}
+  else{const n=next();const w=n.k===0?'hoy':n.k===1?'mañana':'el '+DN[n.d];$('#nowTxt').textContent=`Cerrado · abrimos ${w} a las ${fm(n.a)}`;$('#locNow').textContent=''}
+  $('#todayTxt').textContent=H[dw].length?H[dw].map(([a,b])=>fm(a)+'–'+fm(b)).join(' y ')+(open?' · abierto ahora':''):'Hoy cerrado · escríbenos por WhatsApp';
+
+  /* Marquesina */
+  const mq=['Implantes dentales','Periodoncia','Ortodoncia invisible','Estética dental','Rehabilitación oral','Endodoncia','Higiene y prevención','Radiología 3D'];
+  const seq=mq.map((t,i)=>`<span>${esc(t)}<svg><use href="#i-${i%2?'tooth':'ast'}"/></svg></span>`).join('');
+  $('#mq').innerHTML=seq+seq.replace(/<span>/g,'<span aria-hidden="true">');
+
+  /* Tratamientos */
+  const svc=[
+    ['Cirugía','Implantes dentales','1771442873035-474765b40ac6','Reponemos piezas perdidas con implantes planificados en 3D, cuidando la función y la estética.'],
+    ['Encías','Periodoncia','1677026010083-78ec7f1b84ed','Tratamos las encías para frenar su retroceso y mejoramos su aspecto con técnicas como el injerto.'],
+    ['Ortodoncia','Ortodoncia invisible','1777793636393-a0fec488f3fb','Alineadores transparentes y removibles para alinear tus dientes sin que se note.'],
+    ['Estética','Estética y rehabilitación','1785860817740-c95735ba03b1','Una sonrisa natural y armónica, y prótesis a medida para devolver la función al morder.'],
+    ['Conservadora','Endodoncia','1606811971618-4486d14f3f99','Tratamos el interior del diente para salvarlo siempre que sea posible.'],
+    ['Preventiva','Higiene y prevención','1489278353717-f64c6ee8a4d2','Revisiones y limpiezas periódicas para alargar la vida de tu sonrisa. Para toda la familia.']
+  ];
+  $('#svc').innerHTML=svc.map(([c,n,img,t],i)=>`<article class="svc" data-r style="--d:${(i%3)*80}ms"><div class="ph"><img loading="lazy" src="${U(img,800)}" alt="${esc(n)}"><span class="cat">${esc(c)}</span></div><div class="bd"><h3>${esc(n)}</h3><p>${esc(t)}</p><a class="go" href="#cita">Pedir cita${ast}</a></div></article>`).join('');
+
+  /* Guía de color VITA, ordenada por luminosidad */
+  const V=[['B1','#F3EEE2'],['A1','#EFE6D4'],['B2','#EEE4CC'],['D2','#E8DFCE'],['A2','#EADBC0'],['C1','#E2DACB'],['C2','#DAD0BD'],['D4','#DCCFB4'],['A3','#E1CDA8'],['D3','#D8CAB0'],['B3','#E0C99A'],['A3.5','#D9C098'],['B4','#D9BE88'],['C3','#CFC2A8'],['A4','#CFB287'],['C4','#C3B091']];
+  $('#tabs').innerHTML=V.map(([n,c],i)=>`<button class="tab" role="radio" aria-checked="false" aria-label="Tono ${n}" style="--c:${c}"><i></i><small>${n}</small></button>`).join('');
+  const tabs=$$('#tabs .tab');
+  const pick=i=>{const g=Math.max(0,i-(i>=8?6:i>=4?4:2));tabs.forEach((t,k)=>{t.classList.toggle('on',k===i);t.classList.toggle('goal',k===g&&g!==i);t.setAttribute('aria-checked',k===i);t.tabIndex=k===i?0:-1});$('#tNow').textContent=V[i][0];$('#cNow').style.background=V[i][1];$('#tGoal').textContent=V[g][0];$('#cGoal').style.background=V[g][1]};
+  tabs.forEach((t,i)=>{t.addEventListener('click',()=>pick(i));t.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();const n=Math.min(15,Math.max(0,i+d));pick(n);tabs[n].focus()}})});
+  pick(8);
+
+  /* Equipo */
+  const team=[
+    ['Dra. Sunchana Romanic','Responsable asistencial · Periodoncia, implantes y estética','7306','Máster en Periodoncia e Implantología Oral y Máster en Estética y Rehabilitación Oral.'],
+    ['Dra. Mireia Alustiza','Ortodoncia','5911','Máster en Ortodoncia y Ortopedia Dentofacial.'],
+    ['Dr. Victor Samper','Ortodoncia','7093','Máster en Ortodoncia y Ortopedia Dentofacial.'],
+    ['Dr. Alberto Orejudo','Endodoncia','7592','Máster en Endodoncia y Traumatología Dental.'],
+    ['Dra. Gisela Pi','Estética y rehabilitación','7791','Máster en Estética y Rehabilitación Oral.'],
+    ['Dra. Ariadna Vidiella','Estética y rehabilitación','9282','Máster en Estética y Rehabilitación Oral.']
+  ];
+  const ini=n=>n.replace(/^Dra?\.\s*/,'').split(' ').map(w=>w[0]).slice(0,2).join('');
+  $('#team').innerHTML=team.map(([n,r,c,m],i)=>`<article class="mem${i?'':' d'}" data-r style="--d:${(i%2)*80}ms">
+      <div class="t"><span class="av" aria-hidden="true">${esc(ini(n))}</span><span class="n">Col. ${esc(c)}</span></div>
+      <h3>${esc(n)}</h3><span class="r">${esc(r)}</span>
+      <div class="more" id="mm${i}"><div><p>${esc(m)}</p></div></div>
+      <button class="pm" aria-expanded="false" aria-controls="mm${i}" aria-label="Ver formación de ${esc(n)}"><svg><use href="#i-plus"/></svg></button>
+    </article>`).join('')+`<div class="staff" data-r><div><small>Higienistas dentales</small><b>Silvia Agulló · Iluna Jiménez</b></div><div><small>Personal auxiliar</small><b>Beatriz Zayas</b></div></div>`;
+  $$('.mem .pm').forEach(b=>b.addEventListener('click',()=>{const m=b.closest('.mem'),o=!m.classList.contains('open');m.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}));
+
+  /* Opiniones reales de Google */
+  const rv=[
+    ['Laura Gutiérrez','Implantes','Habéis conseguido que ir al dentista deje de provocarme terror. Me sentí cuidada, con cariño y paciencia.'],
+    ['Paco C.','Implantes','Lo que te proponen es únicamente lo que necesitas. Hoy puedo decir que el resultado de su trabajo es excelente.'],
+    ['Nerea Torrente','Injerto de encía','Me daba bastante miedo, pero en todo momento me sentí acompañada y en buenas manos. ¡El resultado quedó perfecto!'],
+    ['Gregor San Jose','Ortodoncia invisible e implantes','Sin ninguna duda lo mejor de Tarragona. Mejor resultado imposible.'],
+    ['Manuel Jiménez','Ortodoncia invisible','Siempre muy amables y puntuales, incluso están pendientes de recordarte tus citas.'],
+    ['Eva B.','Trato','El trato es cercano, muy cariñoso, familiar. La clínica es sofisticada y acogedora.']
+  ];
+  const stars='<div class="stars" aria-label="5 estrellas">'+'<svg><use href="#i-star"/></svg>'.repeat(5)+'</div>';
+  $('#rev').innerHTML=rv.map(([n,t,q],i)=>`<article class="rc" data-r style="--d:${(i%3)*80}ms">${stars}<blockquote>“${esc(q)}”</blockquote><div class="who"><span class="av" aria-hidden="true">${esc(ini(n))}</span><div><b>${esc(n)}</b><span>Reseña de Google · ${esc(t)}</span></div></div></article>`).join('');
+
+  /* Formulario: motivos */
+  const reasons=['Revisión','Higiene','Implantes','Ortodoncia invisible','Estética','Urgencia / dolor'];
+  $('#reasons').innerHTML=reasons.map((r,i)=>`<button type="button" aria-pressed="${!i}">${esc(r)}</button>`).join('');
+  let reason=reasons[0];
+  $$('#reasons button').forEach(b=>b.addEventListener('click',()=>{$$('#reasons button').forEach(x=>x.setAttribute('aria-pressed',x===b));reason=b.textContent}));
+
+  /* Odontograma (numeración FDI) */
+  const NS='http://www.w3.org/2000/svg',tS=$('#teeth');let tooth=null;
+  const up=[18,17,16,15,14,13,12,11,21,22,23,24,25,26,27,28],lo=[48,47,46,45,44,43,42,41,31,32,33,34,35,36,37,38];
+  const place=(arr,cy,dir)=>arr.forEach((n,i)=>{const th=Math.PI*(1-(i+.5)/16),x=150+128*Math.cos(th),y=cy-dir*62*Math.sin(th);
+    const g=document.createElementNS(NS,'g');g.setAttribute('class','t'+(n%10===8?' w':''));g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label','Diente '+n);g.setAttribute('aria-pressed','false');g.dataset.n=n;
+    g.innerHTML=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9.5"/><text x="${x.toFixed(1)}" y="${(y+2.8).toFixed(1)}" text-anchor="middle">${n}</text>`;tS.appendChild(g)});
+  place(up,90,1);place(lo,124,-1);
+  tS.insertAdjacentHTML('beforeend','<text class="jaw" x="150" y="68" text-anchor="middle">SUPERIOR</text><text class="jaw" x="150" y="150" text-anchor="middle">INFERIOR</text>');
+  const setT=n=>{tooth=n;$$('.t',tS).forEach(g=>{const s=+g.dataset.n===n;g.classList.toggle('sel',s);g.setAttribute('aria-pressed',s)});$('#toothSel').textContent=n?`Diente ${n} seleccionado`:'Ninguno seleccionado'};
+  $$('.t',tS).forEach(g=>{const f=()=>setT(tooth===+g.dataset.n?null:+g.dataset.n);g.addEventListener('click',f);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}})});
+  $('#toothClr').addEventListener('click',()=>setT(null));
+
+  /* Formulario: envío por WhatsApp */
+  const fd=$('#fDate');fd.min=new Date().toISOString().slice(0,10);
+  const check=()=>{const nm=$('#fName'),tl=$('#fTel');
+    const e1=nm.value.trim().length<2?'Escribe tu nombre para que sepamos quién eres.':'';
+    const e2=tl.value.replace(/\D/g,'').length<9?'Escribe un teléfono de al menos 9 cifras.':'';
+    $('#eName').textContent=e1;nm.setAttribute('aria-invalid',!!e1);$('#eTel').textContent=e2;tl.setAttribute('aria-invalid',!!e2);
+    if(e1)nm.focus();else if(e2)tl.focus();return !e1&&!e2};
+  ['#fName','#fTel'].forEach(s=>$(s).addEventListener('blur',()=>{if($(s).value)check()}));
+  $('#form').addEventListener('submit',e=>{e.preventDefault();if(!check())return;
+    const d=fd.value?new Date(fd.value+'T12:00').toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'}):'sin preferencia';
+    const msg=`Hola, me gustaría pedir cita en AR Clínica Dental.\n• Motivo: ${reason}${tooth?`\n• Diente: ${tooth}`:''}\n• Nombre: ${$('#fName').value.trim()}\n• Teléfono: ${$('#fTel').value.trim()}\n• Día preferido: ${d}\n• Franja: ${$('#fTime').value}`;
+    const url=`https://wa.me/34638848009?text=${encodeURIComponent(msg)}`;
+    const w=window.open(url,'_blank','noopener');const s=$('#sent');s.classList.add('show');
+    s.innerHTML=w?'Se ha abierto WhatsApp con tu mensaje. Solo tienes que pulsar enviar.':`Si WhatsApp no se ha abierto, <a href="${esc(url)}" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">pulsa aquí</a> o llámanos al 977 421 123.`});
+
+  /* Preguntas frecuentes */
+  const faq=[
+    ['¿Cómo pido cita?','Por WhatsApp al 638 848 009 o llamando al 977 421 123. También puedes usar el formulario de esta página, que abre WhatsApp con tu mensaje preparado.'],
+    ['¿Trabajáis con mutuas o aseguradoras?','No trabajamos con mutuas, pero sí ofrecemos financiación competitiva para que puedas repartir el coste de tu tratamiento.'],
+    ['¿Qué es el CBCT y por qué lo usáis?','Es una radiografía en 3D que muestra hueso, raíces y estructuras con mucho detalle. Nos permite planificar implantes y otros tratamientos con más precisión.'],
+    ['¿Hacéis ortodoncia invisible?','Sí. Somos especialistas en ortodoncia invisible y contamos con dos dentistas con máster en ortodoncia.'],
+    ['¿Atendéis a niños y a toda la familia?','Sí, ofrecemos atención integral para toda la familia, con un trato cercano para que los más pequeños se sientan tranquilos.'],
+    ['¿Cuál es vuestro horario?','De lunes a jueves de 9:30 a 13:00 y de 15:00 a 20:00. Los viernes de 9:30 a 13:00.']
+  ];
+  $('#faq').innerHTML=faq.map(([q,a],i)=>`<div class="qi" data-r style="--d:${i*60}ms"><button class="qh" aria-expanded="false" aria-controls="fq${i}">${esc(q)}<span class="pm"><svg><use href="#i-plus"/></svg></span></button><div class="qb" id="fq${i}"><div><p>${esc(a)}</p></div></div></div>`).join('');
+  $$('#faq .qi').forEach(it=>$('.qh',it).addEventListener('click',()=>{const o=!it.classList.contains('on');$$('#faq .qi').forEach(x=>{x.classList.remove('on');$('.qh',x).setAttribute('aria-expanded','false')});if(o){it.classList.add('on');$('.qh',it).setAttribute('aria-expanded','true')}}));
+
+  /* Cabecera: sombra al bajar y enlace activo */
+  const hdr=$('#top'),links=$$('.nav a'),secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+  const onS=()=>{hdr.classList.toggle('stuck',scrollY>8);let c=0;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.35)c=i});links.forEach((a,i)=>a.classList.toggle('on',i===c))};
+  addEventListener('scroll',onS,{passive:true});onS();
+
+  /* Menú móvil */
+  const bg=$('.burger');const setM=o=>{hdr.classList.toggle('open',o);bg.setAttribute('aria-expanded',o)};
+  bg.addEventListener('click',()=>setM(!hdr.classList.contains('open')));
+  $$('.mmenu a').forEach(a=>a.addEventListener('click',()=>setM(false)));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')setM(false)});
+
+  /* Revelado escalonado al hacer scroll */
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.1});
+  $$('[data-r]').forEach(el=>io.observe(el));
+
+  /* WhatsApp flotante tras el hero */
+  const wa=$('#wa');new IntersectionObserver(([e])=>wa.classList.toggle('show',!e.isIntersecting)).observe($('.hero'));
+
+  $('#yr').textContent=now.getFullYear();
+  requestAnimationFrame(()=>document.body.classList.add('loaded'));
+}
+</script>
+</body>
+</html>

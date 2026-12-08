@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AR Clínica Dental · Tarragona</title>
 <meta name="description" content="AR Clínica Dental en Tarragona. Especialistas en implantes, periodoncia, ortodoncia invisible y estética dental. Pide cita por WhatsApp o teléfono.">
+<link rel="icon" href="https://arclinicadental.es/wp-content/uploads/2023/11/cropped-favicon-192x192.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Figtree y Nunito solo sustituyen a Avenir Next y DIN Next Rounded si no están instaladas/cargadas -->
@@ -180,6 +181,9 @@ nav.main .wrap{display:flex;align-items:center;justify-content:space-between;gap
 .m-photo::before{content:"";position:absolute;width:150%;aspect-ratio:1;border-radius:50%;border:40px solid rgba(255,255,255,.35);top:38%;left:-25%}
 .m-role{position:relative;background:var(--white);border-radius:8px;padding:4px 10px;font-size:13px}
 .m-name{position:relative;font-size:21px;font-weight:500;margin-top:8px;letter-spacing:-.01em}
+.m-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.m-photo.has::before{display:none}
+.m-photo.has .m-name{background:rgba(255,255,255,.85);border-radius:8px;padding:2px 10px;font-size:18px;margin-top:6px}
 .m-ini{position:relative;margin-top:auto;margin-bottom:-6px;font:300 92px/1 var(--f-round);color:rgba(138,104,75,.38)}
 .m-foot{display:flex;justify-content:space-between;align-items:center;padding:14px 4px 2px}
 .m-col{font:300 14px/1 var(--f-round);color:#8C847A}
@@ -427,10 +431,7 @@ footer.site{margin:0 12px 12px;background:var(--white);border-radius:14px;paddin
 <header class="hero-shell dark" id="inicio">
   <nav class="main" aria-label="Principal">
     <div class="wrap">
-      <a href="#inicio" class="logo" aria-label="AR Clínica Dental, inicio">
-        <span class="logo-mark">AR</span>
-        <span>AR Clínica Dental<small>Tarragona</small></span>
-      </a>
+      <a href="#inicio" class="logo" aria-label="AR Clínica Dental, inicio"><img src="https://arclinicadental.es/wp-content/uploads/2023/11/Logo_blanco.png" alt="AR Clínica Dental" width="176" height="44" style="height:44px;width:auto"></a>
       <div class="navlinks">
         <a href="#tratamientos">Tratamientos</a>
         <a href="#clinica">La clínica</a>
@@ -454,7 +455,7 @@ footer.site{margin:0 12px 12px;background:var(--white);border-radius:14px;paddin
   <div class="wrap">
     <div class="hero">
       <div>
-        <span class="pill" data-r><span class="stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>Pacientes que nos recomiendan en Google</span>
+        <span class="pill" data-r>Diseñadores de sonrisas · <span class="stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span></span>
         <h1 data-split>Cuidamos tu sonrisa <em>para que dure</em></h1>
         <p class="lead" data-r style="--d:350ms">Somos tu clínica dental en Tarragona. La Dra. Romanic y su equipo de especialistas te acompañan en tu salud bucodental con un trato cercano, tratamientos de alta calidad y tecnología de última generación.</p>
         <div class="btns" data-r style="--d:450ms">
@@ -462,12 +463,12 @@ footer.site{margin:0 12px 12px;background:var(--white);border-radius:14px;paddin
           <a class="btn btn-ghost" href="#tratamientos">Ver tratamientos</a>
         </div>
         <div class="hero-clinic" data-r style="--d:550ms">
-          <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=300&q=70" alt="Gabinete dental de la clínica">
+          <img src="https://arclinicadental.es/wp-content/uploads/2023/11/box_1_h1365-480x360.jpg" alt="Gabinete de la clínica">
           <div><b>Nuestra clínica</b><a href="#clinica">Conoce las instalaciones</a></div>
         </div>
       </div>
       <div class="hero-media" data-r style="--d:150ms">
-        <img src="https://images.unsplash.com/photo-1777331903190-341a3dd0441b?auto=format&fit=crop&w=1200&q=80" alt="Dentista conversando con una paciente en el gabinete" fetchpriority="high">
+        <img src="https://arclinicadental.es/wp-content/uploads/2023/11/planificacion_3D.jpg" alt="La Dra. Romanic explicando una planificación 3D en pantalla" fetchpriority="high" style="object-position:50% 30%">
         <div class="hero-badge">
           <span class="n">3D</span>
           <p>Diagnóstico con radiología CBCT y escáner intraoral, sin moldes incómodos.</p>
@@ -482,6 +483,8 @@ footer.site{margin:0 12px 12px;background:var(--white);border-radius:14px;paddin
   <div class="marquee" style="--dur:70s">
     <div class="track" data-loop>
       <div class="q"><span class="avatar">E</span><div><p>“El trato es cercano, muy cariñoso, familiar.”</p><small>Eva B.</small></div></div>
+      <div class="q"><span class="avatar">E</span><div><p>“Me dio mucha seguridad y no me dolió nada.”</p><small>Ester García</small></div></div>
+      <div class="q"><span class="avatar">C</span><div><p>“Para mí sois las mejores.”</p><small>Claudia Roca</small></div></div>
       <div class="q"><span class="avatar">A</span><div><p>“Me han hecho desaparecer el miedo al dentista.”</p><small>Alex JC</small></div></div>
       <div class="q"><span class="avatar">M</span><div><p>“Profesionalidad y trato humano.”</p><small>Miguel Martínez Gil</small></div></div>
       <div class="q"><span class="avatar">B</span><div><p>“Cuenta con la última tecnología en odontología.”</p><small>Blanca M.</small></div></div>
@@ -548,10 +551,10 @@ footer.site{margin:0 12px 12px;background:var(--white);border-radius:14px;paddin
     </div>
     <div data-r>
       <div class="slider" id="expSlider" tabindex="0" aria-label="Instalaciones de la clínica">
-        <figure class="slide" style="margin:0"><img loading="lazy" src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1300&q=75" alt="Gabinete dental luminoso"><figcaption class="slide-cap"><span class="svc-ic"><svg><use href="#i-cube"/></svg></span><div><b>Tecnología de última generación</b><span>Equipos actuales para cada tratamiento.</span></div></figcaption></figure>
-        <figure class="slide" style="margin:0"><img loading="lazy" src="https://images.unsplash.com/photo-1762625570087-6d98fca29531?auto=format&fit=crop&w=1300&q=75" alt="Sala de espera tranquila"><figcaption class="slide-cap"><span class="svc-ic"><svg><use href="#i-heart"/></svg></span><div><b>Como en casa</b><span>Materiales nobles y espacios cálidos.</span></div></figcaption></figure>
-        <figure class="slide" style="margin:0"><img loading="lazy" src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1300&q=75" alt="Dentista explicando el diagnóstico a una paciente"><figcaption class="slide-cap"><span class="svc-ic"><svg><use href="#i-chat"/></svg></span><div><b>Trato cercano</b><span>Te explicamos cada paso con calma.</span></div></figcaption></figure>
-        <figure class="slide" style="margin:0"><img loading="lazy" src="https://images.unsplash.com/photo-1728342057953-94bfad8f0e7e?auto=format&fit=crop&w=1300&q=75" alt="Sillón dental en un gabinete blanco"><figcaption class="slide-cap"><span class="svc-ic"><svg><use href="#i-family"/></svg></span><div><b>Para toda la familia</b><span>Atención integral a cualquier edad.</span></div></figcaption></figure>
+        <figure class="slide" style="margin:0"><img loading="lazy" src="https://arclinicadental.es/wp-content/uploads/2023/11/box_1_h1365-980x735.jpg" alt="Gabinete de AR Clínica Dental"><figcaption class="slide-cap"><span class="svc-ic"><svg><use href="#i-cube"/></svg></span><div><b>Tecnología de última generación</b><span>Equipos actuales para cada tratamiento.</span></div></figcaption></figure>
+        <figure class="slide" style="margin:0"><img loading="lazy" src="https://arclinicadental.es/wp-content/uploads/2023/11/recepcion_1.jpg" alt="Recepción de AR Clínica Dental"><figcaption class="slide-cap"><span class="svc-ic"><svg><use href="#i-heart"/></svg></span><div><b>Como en casa</b><span>Materiales nobles y espacios cálidos.</span></div></figcaption></figure>
+        <figure class="slide" style="margin:0"><img loading="lazy" src="https://arclinicadental.es/wp-content/uploads/2023/12/Equipo-980x724.jpg" alt="Equipo de AR Clínica Dental"><figcaption class="slide-cap"><span class="svc-ic"><svg><use href="#i-chat"/></svg></span><div><b>Trato cercano</b><span>Te explicamos cada paso con calma.</span></div></figcaption></figure>
+        <figure class="slide" style="margin:0"><img loading="lazy" src="https://arclinicadental.es/wp-content/uploads/2023/11/recepcion_3.jpg" alt="Rincón infantil de la recepción"><figcaption class="slide-cap"><span class="svc-ic"><svg><use href="#i-family"/></svg></span><div><b>Para toda la familia</b><span>Con rincón infantil en la recepción.</span></div></figcaption></figure>
       </div>
       <div class="arrows">
         <button class="arrow" data-prev="expSlider" aria-label="Anterior"><svg><use href="#i-left"/></svg></button>
@@ -581,10 +584,6 @@ footer.site{margin:0 12px 12px;background:var(--white);border-radius:14px;paddin
     </div>
     <div>
       <div class="cards" id="team"></div>
-      <div class="staff">
-        <div data-r><small>Higienistas dentales</small><p>Silvia Agulló · Iluna Jiménez</p></div>
-        <div data-r style="--d:80ms"><small>Personal auxiliar</small><p>Beatriz Zayas</p></div>
-      </div>
     </div>
   </div>
 </section>
@@ -604,7 +603,7 @@ footer.site{margin:0 12px 12px;background:var(--white);border-radius:14px;paddin
       </div>
     </div>
     <div class="show-q" data-r><p>“Puedo decir que el resultado es excelente.”</p><span>Paco C., implantes</span></div>
-    <div><img loading="lazy" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=800&q=75" alt="Mujer sonriendo con fondo claro"></div>
+    <div><img loading="lazy" src="https://arclinicadental.es/wp-content/uploads/2023/11/recepcion_detalle_1.jpg" alt="Detalle de la recepción de la clínica"></div>
   </div>
 </section>
 
@@ -619,7 +618,7 @@ footer.site{margin:0 12px 12px;background:var(--white);border-radius:14px;paddin
       <div class="j-img">
         <img class="on" loading="lazy" src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1000&q=75" alt="Dentista hablando con una paciente">
         <img loading="lazy" src="https://images.unsplash.com/photo-1674775372064-8c75d3f8c757?auto=format&fit=crop&w=1000&q=75" alt="Exploración con escáner intraoral">
-        <img loading="lazy" src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1000&q=75" alt="Dentista revisando radiografías">
+        <img loading="lazy" src="https://arclinicadental.es/wp-content/uploads/2023/11/Tomografia_3D.jpg" alt="Equipo de tomografía 3D de la clínica">
         <img loading="lazy" src="https://images.unsplash.com/photo-1777331903190-341a3dd0441b?auto=format&fit=crop&w=1000&q=75" alt="Paciente sonriendo en consulta">
       </div>
       <div class="j-card" aria-live="polite">
@@ -664,7 +663,7 @@ footer.site{margin:0 12px 12px;background:var(--white);border-radius:14px;paddin
       <p class="lead" data-r>Diagnósticos más precisos y tratamientos más cómodos gracias a nuestro equipamiento.</p>
     </div>
     <div class="tech">
-      <figure data-r><img loading="lazy" src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1100&q=75" alt="Especialista analizando radiografías"><figcaption><b>Radiología 3D (CBCT)</b><span>Vemos hueso, raíces y estructuras en tres dimensiones para planificar con precisión.</span></figcaption></figure>
+      <figure data-r><img loading="lazy" src="https://arclinicadental.es/wp-content/uploads/2023/11/Tomografia_3D.jpg" alt="Equipo de tomografía 3D (CBCT) de la clínica"><figcaption><b>Radiología 3D (CBCT)</b><span>Vemos hueso, raíces y estructuras en tres dimensiones para planificar con precisión.</span></figcaption></figure>
       <figure data-r style="--d:100ms"><img loading="lazy" src="https://images.unsplash.com/photo-1674775372064-8c75d3f8c757?auto=format&fit=crop&w=1100&q=75" alt="Paciente durante una exploración intraoral"><figcaption><b>Escáner intraoral</b><span>Registro digital de tu boca en minutos, sin pastas ni moldes.</span></figcaption></figure>
     </div>
   </div>
@@ -673,7 +672,7 @@ footer.site{margin:0 12px 12px;background:var(--white);border-radius:14px;paddin
 <!-- Diferencia -->
 <section class="section bg-white">
   <div class="wrap diff">
-    <div class="diff-img" data-r><img loading="lazy" src="https://images.unsplash.com/photo-1606811842243-af7e16970c1f?auto=format&fit=crop&w=1100&q=75" alt="Dentista atendiendo a una paciente"></div>
+    <div class="diff-img" data-r><img loading="lazy" src="https://arclinicadental.es/wp-content/uploads/2023/11/box_2.jpg" alt="Gabinete de AR Clínica Dental"></div>
     <div>
       <h2 data-split>Lo que nos hace <em>diferentes</em></h2>
       <p class="lead" data-r>Somos especialistas en cirugía de implantes, estética periodontal, ortodoncia invisible y estética dental. Te proponemos solo lo que necesitas y te acompañamos antes, durante y después de cada tratamiento.</p>
@@ -720,7 +719,7 @@ footer.site{margin:0 12px 12px;background:var(--white);border-radius:14px;paddin
     <div class="contact">
       <div data-r>
         <div class="c-box">
-          <div class="c-row"><span class="svc-ic"><svg><use href="#i-pin"/></svg></span><div><small>Dirección</small><p>C/ Torres Jordi 10, local 11<br>43005 Tarragona</p></div></div>
+          <div class="c-row"><span class="svc-ic"><svg><use href="#i-pin"/></svg></span><div><small>Dirección</small><p>C/ Torres Jordi 10, local 11<br>43005 Tarragona</p><small style="margin-top:4px">Aparcamiento fácil por la zona</small></div></div>
           <div class="c-row"><span class="svc-ic"><svg><use href="#i-clock"/></svg></span><div><small>Horario</small><p>Lunes a jueves: <span>9:30–13:00</span> y <span>15:00–20:00</span><br>Viernes: <span>9:30–13:00</span></p></div></div>
           <div class="c-row"><span class="svc-ic"><svg><use href="#i-phone"/></svg></span><div><small>Teléfono fijo</small><p><a href="tel:+34977421123">977 421 123</a></p></div></div>
           <div class="c-row"><span class="svc-ic"><svg><use href="#i-wa"/></svg></span><div><small>WhatsApp y móvil</small><p><a href="https://wa.me/34638848009" target="_blank" rel="noopener">638 848 009</a></p></div></div>
@@ -746,7 +745,7 @@ footer.site{margin:0 12px 12px;background:var(--white);border-radius:14px;paddin
     </div>
     <div class="foot">
       <div>
-        <a href="#inicio" class="logo"><span class="logo-mark">AR</span><span>AR Clínica Dental<small>Tarragona</small></span></a>
+        <a href="#inicio" class="logo"><img src="https://arclinicadental.es/wp-content/uploads/2023/11/Logo_antracita.png" alt="AR Clínica Dental" width="176" height="44" style="height:44px;width:auto"></a>
         <p class="foot-note">Especialistas en implantes, periodoncia, ortodoncia invisible y estética dental.</p>
       </div>
       <div><h4>Clínica</h4><ul><li><a href="#tratamientos">Tratamientos</a></li><li><a href="#clinica">Instalaciones</a></li><li><a href="#equipo">Equipo</a></li><li><a href="#opiniones">Opiniones</a></li></ul></div>
@@ -754,7 +753,7 @@ footer.site{margin:0 12px 12px;background:var(--white);border-radius:14px;paddin
       <div><h4>Horario</h4><ul><li>Lun–jue: 9:30–13:00</li><li>y 15:00–20:00</li><li>Viernes: 9:30–13:00</li></ul></div>
     </div>
     <div class="legal">
-      <span>© <span id="yr">2026</span> AR Clínica Dental · Registre sanitari E43758620</span>
+      <span>© <span id="yr">2026</span> AR Clínica Dental · CINAMSULA, S.L. · Registre sanitari E43758620</span>
       <nav aria-label="Legal"><a href="#">Aviso legal</a><a href="#">Política de privacidad</a><a href="#">Cookies</a></nav>
     </div>
   </div>
@@ -770,21 +769,25 @@ footer.site{margin:0 12px 12px;background:var(--white);border-radius:14px;paddin
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* Equipo */
+  const W='https://arclinicadental.es/wp-content/uploads/';
   const team=[
-    {r:'Responsable asistencial',n:'Dra. Sunchana Romanic',c:'7306',m:'Máster en Periodoncia e Implantología Oral y Máster en Estética y Rehabilitación Oral.'},
-    {r:'Ortodoncia',n:'Dra. Mireia Alustiza',c:'5911',m:'Máster en Ortodoncia y Ortopedia Dentofacial.'},
-    {r:'Endodoncia',n:'Dr. Alberto Orejudo',c:'7592',m:'Máster en Endodoncia y Traumatología Dental.'},
+    {r:'Directora médica',n:'Dra. Sunchana Romanic',c:'7306',m:'Especialista en implantología, periodoncia y estética. Máster en Periodoncia e Implantología Oral y Máster en Estética y Rehabilitación Oral.',img:'2023/11/draRomanic-480x503.jpg'},
+    {r:'Ortodoncia',n:'Dra. Mireia Alustiza',c:'5911',m:'Especialista en ortodoncia y certificada en Invisalign. Máster en Ortodoncia y Ortopedia Dentofacial.',img:'2023/12/draAlustiza-480x503.jpg'},
+    {r:'Endodoncia',n:'Dr. Alberto Orejudo',c:'7592',m:'Especialista en endodoncia clínica avanzada y experimental. Máster en Endodoncia y Traumatología Dental.',img:'2023/12/drOrejudo-480x503.jpg'},
     {r:'Estética y rehabilitación',n:'Dra. Gisela Pi',c:'7791',m:'Máster en Estética y Rehabilitación Oral.'},
     {r:'Ortodoncia',n:'Dr. Victor Samper',c:'7093',m:'Máster en Ortodoncia y Ortopedia Dentofacial.'},
-    {r:'Estética y rehabilitación',n:'Dra. Ariadna Vidiella',c:'9282',m:'Máster en Estética y Rehabilitación Oral.'}
+    {r:'Estética y rehabilitación',n:'Dra. Ariadna Vidiella',c:'9282',m:'Máster en Estética y Rehabilitación Oral.'},
+    {r:'Higienista bucodental',n:'Silvia Agulló',m:'Higienista bucodental y especialista en radiodiagnóstico dental.',img:'2023/11/Silvia-480x503.jpg'},
+    {r:'Higienista bucodental',n:'Iluna Jiménez',m:'Te acompaña en tus limpiezas y revisiones periódicas.',img:'2026/08/22.1-480x480.png'},
+    {r:'Auxiliar dental',n:'Beatriz Zayas',m:'Te recibe y te acompaña durante tu visita.',img:'2026/08/24-480x480.png'}
   ];
   const ini=n=>n.replace(/^Dr[a]?\.\s*/,'').split(' ').map(w=>w[0]).slice(0,2).join('');
   $('#team').innerHTML=team.map((t,i)=>`
     <article class="member" data-r style="--d:${(i%3)*80}ms">
       <!-- Sustituir .m-ini por <img> con la foto real del profesional -->
-      <div class="m-photo"><span class="m-role">${esc(t.r)}</span><span class="m-name">${esc(t.n)}</span><span class="m-ini" aria-hidden="true">${esc(ini(t.n))}</span></div>
-      <div class="m-more" aria-hidden="true"><b>${esc(t.n)}</b><p>${esc(t.m)}</p><p>Núm. de colegiado ${esc(t.c)}</p></div>
-      <div class="m-foot"><span class="m-col">Col. ${esc(t.c)}</span><button class="plus" aria-expanded="false" aria-label="Ver formación de ${esc(t.n)}"><svg><use href="#i-plus"/></svg></button></div>
+      <div class="m-photo${t.img?' has':''}">${t.img?`<img loading="lazy" src="${W+t.img}" alt="${esc(t.n)}">`:''}<span class="m-role">${esc(t.r)}</span><span class="m-name">${esc(t.n)}</span>${t.img?'':`<span class="m-ini" aria-hidden="true">${esc(ini(t.n))}</span>`}</div>
+      <div class="m-more" aria-hidden="true"><b>${esc(t.n)}</b><p>${esc(t.m)}</p>${t.c?`<p>Núm. de colegiado ${esc(t.c)}</p>`:''}</div>
+      <div class="m-foot"><span class="m-col">${t.c?'Col. '+esc(t.c):'AR Clínica Dental'}</span><button class="plus" aria-expanded="false" aria-label="Ver formación de ${esc(t.n)}"><svg><use href="#i-plus"/></svg></button></div>
     </article>`).join('');
   $$('.member .plus').forEach(b=>b.addEventListener('click',()=>{
     const m=b.closest('.member'),o=!m.classList.contains('open');
@@ -795,6 +798,9 @@ footer.site{margin:0 12px 12px;background:var(--white);border-radius:14px;paddin
   const revs=[
     {n:'Laura Gutiérrez',t:'Fui porque necesitaba implantes, y mi experiencia con este equipo de profesionales ha sido espectacular. Durante el proceso me sentí cuidada, con cariño y paciencia. Habéis conseguido que ir al dentista deje de provocarme terror.'},
     {n:'Paco C.',t:'Acordamos llevar a cabo el proceso de cirugía, implantes y estética con la Dra. Romanic al frente de su gran equipo. Hoy puedo decir que el resultado de su trabajo es excelente.'},
+    {n:'Ester García',t:'Hace un tiempo perdí una pieza y por miedo al dentista he ido atrasando el momento. La Dra. Romanic me colocó un implante y no puedo recomendarla más. Me dio mucha seguridad y no me dolió nada.'},
+    {n:'Claudia Roca',t:'Por primera vez en la vida una visita al dentista se vuelve una buena experiencia. Escuchan lo que necesitas y te tratan con todo el cariño. ¡Para mí sois las mejores!'},
+    {n:'Alba García',t:'La Dra. Romanic es muy cariñosa y realiza solo lo que los pacientes necesitan. Silvia me hizo la higiene con mucho tacto. Me parece una clínica muy recomendable.'},
     {n:'Eva B.',t:'Recomendable sin ninguna duda. El trato es cercano, muy cariñoso, familiar. El equipo es profesional y humano en la máxima medida, y la clínica es sofisticada y acogedora.'},
     {n:'Johanna Marte',t:'Estaba preocupada porque mi hijo tenía que hacerse un procedimiento. AR cumplió por mucho con nuestras expectativas: mi hijo está contento y nosotros también. Si tienes peques, te aseguro que la amarán.'},
     {n:'Nerea Torrente Cobacho',t:'Me realicé un injerto de encía, algo que me daba bastante miedo, pero en todo momento me sentí acompañada y en buenas manos. ¡El resultado quedó perfecto!'},
@@ -803,7 +809,7 @@ footer.site{margin:0 12px 12px;background:var(--white);border-radius:14px;paddin
     {n:'Gregor San Jose',t:'Sin ninguna duda lo mejor de Tarragona. Hace más de dos años que inicié el tratamiento de ortodoncia invisible más implantes y mejor resultado imposible.'}
   ];
   let ri=0;
-  $('#revText').innerHTML=revs.map((r,i)=>`<div class="rev-t${i?'':' on'}"><p>“${esc(r.t)}”</p><div class="by"><b>${esc(r.n)}</b><span>Reseña de Google · 5 estrellas</span></div></div>`).join('');
+  $('#revText').innerHTML=revs.map((r,i)=>`<div class="rev-t${i?'':' on'}"><p>“${esc(r.t)}”</p><div class="by"><b>${esc(r.n)}</b><span>Paciente · 5 estrellas</span></div></div>`).join('');
   $('#revCards').innerHTML=revs.map(r=>`<div class="rev-card"><span class="big">“</span><div class="who"><span class="avatar">${esc(r.n[0])}</span><div><b>${esc(r.n)}</b><small>Paciente de AR Clínica Dental</small></div></div></div>`).join('');
   const cards=$$('#revCards .rev-card'), texts=$$('#revText .rev-t');
   const layoutCards=()=>cards.forEach((c,i)=>{
